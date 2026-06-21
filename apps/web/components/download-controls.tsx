@@ -37,6 +37,14 @@ export function DownloadControls({
           Download full doc (.zip){canBundle ? '' : ' · Pro'}
         </button>
       </form>
+
+      <a
+        href={`/api/downloads/doc-pdf?doc=${encodeURIComponent(docSlug)}`}
+        className="border-border hover:border-accent rounded-md border px-3 py-1.5 text-xs font-medium"
+        title={canBundle ? 'Download as PDF' : 'Pro feature'}
+      >
+        Download PDF{canBundle ? '' : ' · Pro'}
+      </a>
     </div>
   )
 }

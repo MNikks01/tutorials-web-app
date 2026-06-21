@@ -5,6 +5,7 @@ import { prisma } from '@docshub/database'
 import { slugify, ROLES } from '@docshub/shared'
 import type { ContentStatus, Role } from '@docshub/shared'
 import { requireEditor, requireAdmin } from './auth-guard'
+import { reindexDoc, reindexPost, reindexTool } from './reindex'
 
 async function audit(actorId: string, action: string, entity: string, entityId: string) {
   await prisma.auditLog.create({ data: { actorId, action, entity, entityId } })
@@ -36,6 +37,7 @@ export async function setDocStatus(id: string, status: ContentStatus) {
     data: { status, ...(status === 'PUBLISHED' ? { publishedAt: new Date() } : {}) },
   })
   await audit(user.id, `doc.${status.toLowerCase()}`, 'Doc', id)
+  await reindexDoc(id, status === 'PUBLISHED')
   revalidatePath('/docs')
 }
 
@@ -65,6 +67,7 @@ export async function setPostStatus(id: string, status: ContentStatus) {
     data: { status, ...(status === 'PUBLISHED' ? { publishedAt: new Date() } : {}) },
   })
   await audit(user.id, `post.${status.toLowerCase()}`, 'Post', id)
+  await reindexPost(id, status === 'PUBLISHED')
   revalidatePath('/posts')
 }
 
@@ -95,6 +98,7 @@ export async function setToolStatus(id: string, status: ContentStatus) {
   const user = await requireEditor()
   await prisma.aiTool.update({ where: { id }, data: { status } })
   await audit(user.id, `tool.${status.toLowerCase()}`, 'AiTool', id)
+  await reindexTool(id, status === 'PUBLISHED')
   revalidatePath('/tools')
 }
 

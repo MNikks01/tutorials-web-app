@@ -1,4 +1,5 @@
 import { prisma } from '@docshub/database'
+import { isSearchEnabled, searchIndex, type SearchDocType } from '@docshub/content'
 
 export interface SearchHit {
   type: 'doc' | 'page' | 'guide' | 'tool'
@@ -9,15 +10,30 @@ export interface SearchHit {
 
 export type SearchType = 'docs' | 'guides' | 'tools' | 'posts'
 
+const TYPE_MAP: Record<SearchType, SearchDocType> = {
+  docs: 'page',
+  guides: 'guide',
+  tools: 'tool',
+  posts: 'post',
+}
+
 /**
- * Search across published content. Phase 2 uses a PostgreSQL `contains` fallback; Phase 2+
- * swaps in Typesense behind the same interface (see docs/02-technical-design.md). The query
- * shape is kept narrow so the Typesense adapter is a drop-in replacement.
+ * Search published content. Uses Typesense when configured (`isSearchEnabled`), otherwise a
+ * PostgreSQL `contains` fallback. Same return shape either way (see docs/02-technical-design).
  */
 export async function searchContent(query: string, type?: SearchType): Promise<SearchHit[]> {
   const q = query.trim()
   if (!q) return []
 
+  if (isSearchEnabled()) {
+    const hits = await searchIndex(q, type ? TYPE_MAP[type] : undefined)
+    return hits.map((h) => ({ type: h.type as SearchHit['type'], title: h.title, url: h.url }))
+  }
+
+  return searchPostgres(q, type)
+}
+
+async function searchPostgres(q: string, type?: SearchType): Promise<SearchHit[]> {
   const hits: SearchHit[] = []
   const insensitive = { contains: q, mode: 'insensitive' as const }
 

@@ -2,7 +2,13 @@
 const nextConfig = {
   reactStrictMode: true,
   output: 'standalone',
-  transpilePackages: ['@docshub/ui', '@docshub/shared', '@docshub/auth', '@docshub/database'],
+  transpilePackages: [
+    '@docshub/ui',
+    '@docshub/shared',
+    '@docshub/auth',
+    '@docshub/content',
+    '@docshub/database',
+  ],
   eslint: {
     ignoreDuringBuilds: true,
   },

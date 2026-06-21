@@ -15,7 +15,8 @@
   },
   "dependencies": {
     "@docshub/shared": "workspace:*",
-    "github-slugger": "^2.0.0"
+    "github-slugger": "^2.0.0",
+    "typesense": "^1.8.2"
   },
   "devDependencies": {
     "@docshub/config": "workspace:*",

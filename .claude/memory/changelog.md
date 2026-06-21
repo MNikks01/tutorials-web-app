@@ -117,12 +117,26 @@ Semantic Versioning once releases begin.
   wired in web (`instrumentation.ts` + `instrumentation-client.ts`, inert without DSN). lint ·
   typecheck · test · build green (41 unit tests).
 
+- **Post-MVP refinements** (2026-06-21): closed the documented gaps.
+  - **Search:** real Typesense indexer in `@docshub/content` (lazy, no-op when unconfigured);
+    web search uses it when enabled else Postgres fallback; admin reindexes on publish/unpublish.
+  - **Newsletter:** double-opt-in email via Resend (lazy/fail-soft) with HMAC confirm token
+    (`signToken`/`verifyToken`, 4 unit tests) + `/api/newsletter/confirm` route.
+  - **Media uploads:** admin `/media` page + presigned-PUT S3 upload (editor-gated, allowlisted,
+    audit-logged) via `createMediaUpload`.
+  - **Bundles:** category zip (`requestCategoryBundle`) + on-the-fly **PDF** (`pdf-lib`,
+    streamed via `/api/downloads/doc-pdf`, Pro-gated); buttons on reader + docs index.
+  - **i18n groundwork:** next-intl with a single default locale (static-safe — `/` stays `○`);
+    `i18n/request.ts` + `messages/en.json`, one string wired through `getTranslations`. Locale
+    routing is the next step.
+  - lint · typecheck · test · build green (45 unit tests).
+
 ### Notes
 
-- 🎉 **All 10 roadmap phases shipped.** Deploy needs cluster secrets (`KUBE_CONFIG`, app env
-  Secret) + a registry; images build via the deploy workflow. Helm chart unvalidated locally
-  (no `helm` CLI here) — render with `helm template` before first deploy. Remaining refinements:
-  S3 media uploads, PDF/category bundles, Typesense indexer, email-send worker, i18n.
+- Deploy needs cluster secrets (`KUBE_CONFIG`, app env Secret) + a registry; Helm chart still
+  unvalidated locally (no `helm` CLI) — render with `helm template` before first deploy.
+  Remaining: locale-prefixed routing + translated content (i18n), a durable email/job worker
+  (current sends are fire-and-forget), and Typesense initial backfill of existing content.
 - Data pages use `force-dynamic` so the build needs no live DB; dev/E2E need the Compose stack
   - `pnpm db:seed`. Custom MDX components (`<Callout>`, `<Tabs>`) and Typesense are the next
     Phase-2 refinements. `experimental.typedRoutes` deferred until all routes exist.

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { getTranslations } from 'next-intl/server'
 import { site } from '@/lib/site'
 
 const columns = [
@@ -20,7 +21,8 @@ const columns = [
   },
 ]
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const t = await getTranslations('common')
   return (
     <footer className="border-border mt-24 border-t">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 md:grid-cols-4">
@@ -44,7 +46,7 @@ export function SiteFooter() {
         ))}
       </div>
       <div className="border-border text-muted border-t py-6 text-center text-xs">
-        © {new Date().getFullYear()} {site.name}. All rights reserved.
+        © {new Date().getFullYear()} {site.name}. {t('rights')}
       </div>
     </footer>
   )
