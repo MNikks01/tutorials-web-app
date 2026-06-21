@@ -73,6 +73,58 @@ async function main() {
     },
   })
 
+  const tools = [
+    {
+      name: 'Cursor',
+      slug: 'cursor',
+      description: 'AI-first code editor built for pair-programming with models.',
+      websiteUrl: 'https://cursor.com',
+      category: 'CODING' as const,
+      pricingModel: 'FREEMIUM' as const,
+      latestModel: 'Composer',
+      features: ['Inline edits', 'Codebase chat', 'Agent mode'],
+    },
+    {
+      name: 'ChatGPT',
+      slug: 'chatgpt',
+      description: 'Conversational assistant for writing, research, and coding.',
+      websiteUrl: 'https://chatgpt.com',
+      category: 'CHATBOTS' as const,
+      pricingModel: 'FREEMIUM' as const,
+      latestModel: 'GPT-5',
+      features: ['Web browsing', 'Vision', 'Custom GPTs'],
+    },
+    {
+      name: 'Perplexity',
+      slug: 'perplexity',
+      description: 'Answer engine that cites its sources.',
+      websiteUrl: 'https://perplexity.ai',
+      category: 'SEARCH' as const,
+      pricingModel: 'FREEMIUM' as const,
+      latestModel: 'Sonar',
+      features: ['Citations', 'Focus modes', 'Collections'],
+    },
+    {
+      name: 'Midjourney',
+      slug: 'midjourney',
+      description: 'High-quality AI image generation.',
+      websiteUrl: 'https://midjourney.com',
+      category: 'DESIGN' as const,
+      pricingModel: 'PAID' as const,
+      priceFrom: 1000,
+      latestModel: 'v7',
+      features: ['Stylize', 'Variations', 'Upscaling'],
+    },
+  ]
+
+  for (const t of tools) {
+    await prisma.aiTool.upsert({
+      where: { slug: t.slug },
+      update: {},
+      create: { ...t, status: 'PUBLISHED' },
+    })
+  }
+
   console.warn('✅ Seed complete.')
 }
 
