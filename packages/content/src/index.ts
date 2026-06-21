@@ -1,4 +1,5 @@
 export * from './toc'
+export * from './search'
 
 /**
  * Content pipeline package: MDX compilation, table-of-contents extraction, reading-time,
