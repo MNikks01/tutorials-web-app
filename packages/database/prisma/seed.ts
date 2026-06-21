@@ -125,6 +125,37 @@ async function main() {
     })
   }
 
+  // Blog
+  const aiCat = await prisma.category.upsert({
+    where: { slug: 'ai-engineering' },
+    update: {},
+    create: { name: 'AI Engineering', slug: 'ai-engineering', order: 2 },
+  })
+  const mcpTag = await prisma.tag.upsert({
+    where: { slug: 'mcp' },
+    update: {},
+    create: { name: 'MCP', slug: 'mcp' },
+  })
+  const post = await prisma.post.upsert({
+    where: { slug: 'getting-started-with-mcp' },
+    update: {},
+    create: {
+      title: 'Getting started with MCP servers',
+      slug: 'getting-started-with-mcp',
+      excerpt: 'A gentle introduction to the Model Context Protocol and why it matters.',
+      mdx: '# Getting started with MCP\n\nMCP lets AI assistants connect to your tools and data through a standard interface.\n\n## Why MCP\n\nOne protocol, many integrations.\n\n```bash\nnpx @modelcontextprotocol/inspector\n```\n',
+      status: 'PUBLISHED',
+      authorId: admin.id,
+      categoryId: aiCat.id,
+      publishedAt: new Date(),
+    },
+  })
+  await prisma.postTag.upsert({
+    where: { postId_tagId: { postId: post.id, tagId: mcpTag.id } },
+    update: {},
+    create: { postId: post.id, tagId: mcpTag.id },
+  })
+
   console.warn('✅ Seed complete.')
 }
 
