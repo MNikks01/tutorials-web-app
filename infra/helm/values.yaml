@@ -1,0 +1,40 @@
+# Default values for the DocsHub chart. Overridden per env by values.{staging,prod}.yaml.
+image:
+  registry: ghcr.io/mnikks01
+  tag: latest
+  pullPolicy: IfNotPresent
+
+# Name of a pre-created Secret holding app env (DATABASE_URL, AUTH_SECRET, STRIPE_*, etc.).
+envSecret: docshub-secrets
+
+web:
+  replicaCount: 2
+  port: 3000
+  resources:
+    requests: { cpu: 100m, memory: 256Mi }
+    limits: { cpu: '1', memory: 512Mi }
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 6
+    targetCPUUtilizationPercentage: 70
+
+admin:
+  replicaCount: 1
+  port: 3001
+  resources:
+    requests: { cpu: 100m, memory: 256Mi }
+    limits: { cpu: '500m', memory: 512Mi }
+
+ingress:
+  enabled: true
+  className: nginx
+  webHost: docshub.example.com
+  adminHost: admin.docshub.example.com
+  tls: true
+
+migrations:
+  enabled: true
+
+probes:
+  path: /api/healthz

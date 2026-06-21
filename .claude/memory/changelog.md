@@ -107,11 +107,22 @@ Semantic Versioning once releases begin.
   `conversionRate` helper in `@docshub/shared` + 2 unit tests. lint · typecheck · test · build
   green (41 unit tests).
 
+- **Phase 10 — Production Deployment** (2026-06-21): `infra/` fleshed out. Multi-stage
+  Dockerfiles for web + admin (Turborepo `prune` + Next.js standalone, non-root, slim runner) +
+  `.dockerignore`. **Helm chart** (`infra/helm`): web/admin deployments + services, ingress
+  (TLS via cert-manager), **pre-upgrade migration Job** (`prisma migrate deploy`), HPA, per-env
+  values (staging/prod). Nginx reverse-proxy config; production Docker Compose; base k8s
+  namespaces. **Deploy workflow** (`.github/workflows/deploy.yml`): build + push images to GHCR,
+  **Trivy scan** (fail HIGH/CRITICAL), Helm upgrade `--atomic` (manual/tag-triggered). **Sentry**
+  wired in web (`instrumentation.ts` + `instrumentation-client.ts`, inert without DSN). lint ·
+  typecheck · test · build green (41 unit tests).
+
 ### Notes
 
-- Media uploads (S3 presign) + rich MDX editing remain admin refinements. Analytics needs
-  `NEXT_PUBLIC_POSTHOG_KEY` to send; everything no-ops safely without it. Up next: Phase 10 —
-  Production Deployment (Docker, k8s/Helm, CI/CD hardening).
+- 🎉 **All 10 roadmap phases shipped.** Deploy needs cluster secrets (`KUBE_CONFIG`, app env
+  Secret) + a registry; images build via the deploy workflow. Helm chart unvalidated locally
+  (no `helm` CLI here) — render with `helm template` before first deploy. Remaining refinements:
+  S3 media uploads, PDF/category bundles, Typesense indexer, email-send worker, i18n.
 - Data pages use `force-dynamic` so the build needs no live DB; dev/E2E need the Compose stack
   - `pnpm db:seed`. Custom MDX components (`<Callout>`, `<Tabs>`) and Typesense are the next
     Phase-2 refinements. `experimental.typedRoutes` deferred until all routes exist.

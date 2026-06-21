@@ -1,0 +1,11 @@
+image:
+  tag: staging
+web:
+  replicaCount: 1
+  autoscaling:
+    enabled: false
+admin:
+  replicaCount: 1
+ingress:
+  webHost: staging.docshub.example.com
+  adminHost: admin.staging.docshub.example.com
