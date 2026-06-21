@@ -1,0 +1,35 @@
+# CodeRabbit configuration — https://docs.coderabbit.ai
+# CodeRabbit is free for public repositories. Install the GitHub app on the repo to enable.
+language: en-US
+early_access: false
+
+reviews:
+  profile: chill
+  request_changes_workflow: false
+  high_level_summary: true
+  review_status: true
+  poem: false
+  collapse_walkthrough: false
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - main
+  path_filters:
+    - '!pnpm-lock.yaml'
+    - '!**/*.snap'
+    - '!**/.next/**'
+    - '!**/dist/**'
+  path_instructions:
+    - path: 'apps/**/*.{ts,tsx}'
+      instructions: >-
+        Enforce the standards in .claude/project/coding-standards.md: server-first React,
+        no `any`, Zod-validated boundaries, RBAC on mutations, accessibility (WCAG AA), and
+        no secrets/PII in logs.
+    - path: 'packages/database/prisma/schema.prisma'
+      instructions: >-
+        Flag non-additive or destructive migrations; expect expand→migrate→contract for
+        breaking changes.
+
+chat:
+  auto_reply: true

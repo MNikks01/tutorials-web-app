@@ -1,0 +1,91 @@
+@import '@docshub/ui/styles/tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+  }
+  :focus-visible {
+    @apply ring-accent ring-offset-bg outline-none ring-2 ring-offset-2;
+  }
+}
+
+/* ── Documentation prose ─────────────────────────────── */
+@layer components {
+  .prose-docs {
+    @apply text-fg text-[1.0625rem] leading-7;
+  }
+  .prose-docs h2 {
+    @apply mb-3 mt-10 scroll-mt-24 text-2xl font-semibold;
+  }
+  .prose-docs h3 {
+    @apply mb-2 mt-8 scroll-mt-24 text-xl font-semibold;
+  }
+  .prose-docs p {
+    @apply my-4;
+  }
+  .prose-docs ul {
+    @apply my-4 list-disc space-y-1 pl-6;
+  }
+  .prose-docs ol {
+    @apply my-4 list-decimal space-y-1 pl-6;
+  }
+  .prose-docs blockquote {
+    @apply border-border text-muted my-4 border-l-2 pl-4;
+  }
+  .prose-docs :not(pre) > code {
+    @apply bg-surface rounded px-1.5 py-0.5 font-mono text-[0.875em];
+  }
+  .prose-docs table {
+    @apply my-6 w-full border-collapse text-sm;
+  }
+  .prose-docs th,
+  .prose-docs td {
+    @apply border-border border px-3 py-2 text-left;
+  }
+  .prose-docs img {
+    @apply border-border my-6 rounded-md border;
+  }
+}
+
+/* ── Syntax highlighting (highlight.js classes, theme-aware) ── */
+.hljs {
+  color: var(--fg);
+  background: transparent;
+}
+.hljs-comment,
+.hljs-quote {
+  color: var(--muted);
+  font-style: italic;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-built_in,
+.hljs-name {
+  color: var(--accent);
+}
+.hljs-string,
+.hljs-attr,
+.hljs-template-tag {
+  color: var(--success);
+}
+.hljs-number,
+.hljs-literal,
+.hljs-type {
+  color: var(--warning);
+}
+.hljs-title,
+.hljs-section,
+.hljs-function .hljs-title {
+  color: var(--fg);
+  font-weight: 600;
+}
+.hljs-deletion {
+  color: var(--danger);
+}

@@ -1,0 +1,49 @@
+{
+  "name": "@docshub/web",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "start": "next start --port 3000",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@auth/prisma-adapter": "^2.7.4",
+    "@docshub/auth": "workspace:*",
+    "@docshub/content": "workspace:*",
+    "@docshub/database": "workspace:*",
+    "@docshub/shared": "workspace:*",
+    "@docshub/ui": "workspace:*",
+    "next": "^15.0.0",
+    "next-auth": "^5.0.0-beta.25",
+    "next-themes": "^0.4.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-markdown": "^9.0.1",
+    "rehype-highlight": "^7.0.1",
+    "rehype-slug": "^6.0.0",
+    "remark-gfm": "^4.0.0",
+    "highlight.js": "^11.10.0",
+    "stripe": "^17.3.1"
+  },
+  "devDependencies": {
+    "@docshub/config": "workspace:*",
+    "@playwright/test": "^1.47.2",
+    "@testing-library/react": "^16.0.1",
+    "@types/node": "^20.16.5",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^15.0.0",
+    "jsdom": "^25.0.1",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.13",
+    "typescript": "^5.6.2",
+    "vitest": "^2.1.1"
+  }
+}
