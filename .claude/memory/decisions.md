@@ -72,6 +72,23 @@ resolve a next-auth v5 + pnpm `TS2742` portability error.
 
 ---
 
+## ADR-0007 — Shared Auth.js config in packages/auth
+
+**Status:** Accepted · 2026-06-21
+**Context:** Phase 8 added `apps/admin`, which needs the same authentication as `apps/web`.
+Apps can't import each other (folder-structure rule).
+**Decision:** Extract the Auth.js config object to `@docshub/auth/config` (`authConfig` +
+`enabledProviders`). Each app calls `NextAuth(authConfig)` locally to get its own
+`handlers/auth/signIn/signOut`. The `session` callback casts to copy `id`+`role` onto the
+session; each app keeps its own `next-auth.d.ts` augmentation. `packages/auth` gains `next-auth`
+
+- `@auth/prisma-adapter` deps.
+  **Consequences:** Single source of truth for auth across apps; no duplication. Admin RBAC uses
+  the existing `hasRole`/`requireRole` helpers. In prod both apps share the session cookie via a
+  common domain; in dev they're separate origins (each signs in independently).
+
+---
+
 <!-- Template:
 ## ADR-XXXX — Title
 **Status:** Proposed|Accepted|Superseded · DATE

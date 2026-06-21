@@ -89,11 +89,20 @@ Semantic Versioning once releases begin.
   landing + blog; `/rss.xml` feed. Seed adds an AI-Engineering post + MCP tag. lint · typecheck ·
   test · build green (36 unit tests); `/` stays static.
 
+- **Phase 8 — Admin Dashboard** (2026-06-21): RBAC-gated `apps/admin` authoring app. Extracted
+  the shared Auth.js config to `@docshub/auth/config` (both apps now `NextAuth(authConfig)`).
+  Admin dashboard (route group + layout guard via `requireEditor`/`requireAdmin`): overview KPIs;
+  content management for **Docs, Posts, AI Tools** (create + publish-workflow transitions) and
+  **Users** (role change, ADMIN-only) — all server actions RBAC-checked + `AuditLog`-written.
+  Publish workflow logic in `@docshub/shared` (`allowedTransitions`/`canTransition`, 3 unit
+  tests). Admin sign-in + denied pages + auth route. lint · typecheck · test · build green
+  (39 unit tests).
+
 ### Notes
 
-- Stripe/S3 flows need their env + the Compose stack to exercise end-to-end. Comment moderation,
-  reply forms, and the email-send worker (newsletter confirm) are later refinements. Up next:
-  Phase 8 — Admin Dashboard.
+- Media uploads (S3 presign) and rich MDX editing are Phase-8 refinements (create + status
+  workflow ship now). Admin and web share the session via the same cookie in prod (separate
+  origins in dev). Up next: Phase 9 — Analytics.
 - Data pages use `force-dynamic` so the build needs no live DB; dev/E2E need the Compose stack
   - `pnpm db:seed`. Custom MDX components (`<Callout>`, `<Tabs>`) and Typesense are the next
     Phase-2 refinements. `experimental.typedRoutes` deferred until all routes exist.
