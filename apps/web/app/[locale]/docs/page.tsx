@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
 import { adsDisabled, canDownloadBundle } from '@docshub/shared'
 import { getDocCategories } from '@/lib/queries/docs'
 import { getCurrentPlan } from '@/lib/current-user'

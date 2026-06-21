@@ -1,5 +1,5 @@
-import Link from 'next/link'
 import { cn } from '@docshub/ui'
+import { Link } from '@/i18n/navigation'
 import type { SidebarGroup } from '@/lib/docs-nav'
 
 interface DocSidebarProps {

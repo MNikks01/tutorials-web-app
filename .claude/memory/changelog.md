@@ -144,12 +144,21 @@ Semantic Versioning once releases begin.
     (locale pages stay SSG `●`), `messages/{en,es}.json`, and a header `LocaleSwitcher`.
   - lint · typecheck · test · build green (46 unit tests).
 
+- **Polish** (2026-06-21): i18n depth + DX + tests.
+  - **i18n:** translated header nav (`getTranslations('nav')`) + landing newsletter section;
+    converted reusable nav components (breadcrumbs, doc-sidebar, tool-card) and all
+    `app/[locale]/` page links from `next/link` → locale-aware `@/i18n/navigation` (root-file
+    links like llms/rss/sitemap stay plain). `/[locale]` still prerendered (`●`) for en + es.
+  - **DX:** worker service added to the dev Docker Compose (behind a `worker` profile).
+  - **Tests:** `shared/utils` unit tests (slugify/readingTime/formatPrice) + an i18n E2E spec
+    (default vs `/es`, locale switcher). 49 unit tests; lint · typecheck · test · build green.
+
 ### Notes
 
-- Deploy needs cluster secrets (`KUBE_CONFIG`, app env Secret) + a registry; Helm chart still
-  unvalidated locally (no `helm` CLI) — render with `helm template` before first deploy.
-  i18n chrome (header/footer/switcher) is locale-aware; deep content links still resolve to the
-  default locale (convert remaining `next/link` → `@/i18n/navigation` as content is translated).
+- Deploy needs cluster secrets + a registry; Helm chart still unvalidated locally (no `helm`
+  CLI). **CodeQL Default setup and the CodeRabbit GitHub App are UI-only toggles** — enable them
+  in repo settings (the API rejects enabling CodeQL until code scanning is turned on once in the
+  UI). Dependabot PRs are managed via `@dependabot merge` (self-validating through CI).
 - Data pages use `force-dynamic` so the build needs no live DB; dev/E2E need the Compose stack
   - `pnpm db:seed`. Custom MDX components (`<Callout>`, `<Tabs>`) and Typesense are the next
     Phase-2 refinements. `experimental.typedRoutes` deferred until all routes exist.

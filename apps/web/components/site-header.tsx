@@ -1,10 +1,12 @@
+import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { site } from '@/lib/site'
 import { ThemeToggle } from './theme-toggle'
 import { AuthNav } from './auth-nav'
 import { LocaleSwitcher } from './locale-switcher'
 
-export function SiteHeader() {
+export async function SiteHeader() {
+  const t = await getTranslations('nav')
   return (
     <header className="border-border bg-bg/80 sticky top-0 z-40 border-b backdrop-blur">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
@@ -15,7 +17,7 @@ export function SiteHeader() {
           <nav aria-label="Primary" className="hidden gap-4 md:flex">
             {site.nav.map((item) => (
               <Link key={item.href} href={item.href} className="text-muted hover:text-fg text-sm">
-                {item.label}
+                {t(item.key)}
               </Link>
             ))}
           </nav>

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
 import { getPublishedPosts } from '@/lib/queries/posts'
 import { Breadcrumbs } from '@/components/breadcrumbs'
 import { NewsletterForm } from '@/components/newsletter-form'
