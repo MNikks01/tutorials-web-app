@@ -5,7 +5,7 @@ import { prisma } from '@docshub/database'
 import { slugify, ROLES } from '@docshub/shared'
 import type { ContentStatus, Role } from '@docshub/shared'
 import { requireEditor, requireAdmin } from './auth-guard'
-import { reindexDoc, reindexPost, reindexTool } from './reindex'
+import { reindexDoc, reindexPost, reindexTool, reindexAll } from './reindex'
 
 async function audit(actorId: string, action: string, entity: string, entityId: string) {
   await prisma.auditLog.create({ data: { actorId, action, entity, entityId } })
@@ -100,6 +100,14 @@ export async function setToolStatus(id: string, status: ContentStatus) {
   await audit(user.id, `tool.${status.toLowerCase()}`, 'AiTool', id)
   await reindexTool(id, status === 'PUBLISHED')
   revalidatePath('/tools')
+}
+
+// ── Search backfill (ADMIN) ─────────────────────────────
+export async function reindexSearch() {
+  const admin = await requireAdmin()
+  const count = await reindexAll()
+  await audit(admin.id, 'search.reindex', 'Search', String(count))
+  revalidatePath('/analytics')
 }
 
 // ── Users (ADMIN) ───────────────────────────────────────

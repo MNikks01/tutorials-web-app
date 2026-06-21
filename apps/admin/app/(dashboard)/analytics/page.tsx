@@ -1,5 +1,6 @@
 import { prisma } from '@docshub/database'
 import { conversionRate } from '@docshub/shared'
+import { reindexSearch } from '@/lib/actions'
 
 export const dynamic = 'force-dynamic'
 
@@ -48,6 +49,22 @@ export default async function AnalyticsAdmin() {
           </div>
         ))}
       </div>
+
+      <section className="border-border mt-8 rounded-lg border p-4">
+        <h2 className="text-sm font-semibold">Search index</h2>
+        <p className="text-muted mt-1 text-sm">
+          Backfill Typesense with all published content (new content indexes automatically on
+          publish).
+        </p>
+        <form action={reindexSearch} className="mt-3">
+          <button
+            type="submit"
+            className="border-border hover:border-accent rounded-md border px-3 py-1.5 text-xs font-medium"
+          >
+            Reindex all content
+          </button>
+        </form>
+      </section>
 
       <h2 className="mt-10 text-lg font-semibold">Most downloaded docs</h2>
       {topDownloads.length === 0 ? (

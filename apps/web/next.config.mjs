@@ -12,7 +12,10 @@ const nextConfig = {
     '@docshub/auth',
     '@docshub/content',
     '@docshub/database',
+    '@docshub/jobs',
   ],
+  // Keep native-ish Node libs out of the bundle (required at runtime instead).
+  serverExternalPackages: ['bullmq', 'ioredis'],
   eslint: {
     // Lint runs as a dedicated CI step (`pnpm lint`); don't fail the build on it.
     ignoreDuringBuilds: true,

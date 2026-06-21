@@ -1,7 +1,8 @@
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
 import { site } from '@/lib/site'
 import { ThemeToggle } from './theme-toggle'
 import { AuthNav } from './auth-nav'
+import { LocaleSwitcher } from './locale-switcher'
 
 export function SiteHeader() {
   return (
@@ -24,6 +25,7 @@ export function SiteHeader() {
             Search
           </Link>
           <AuthNav />
+          <LocaleSwitcher />
           <ThemeToggle />
         </div>
       </div>

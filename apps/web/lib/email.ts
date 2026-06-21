@@ -1,4 +1,5 @@
 import { Resend } from 'resend'
+import { enqueueEmail } from '@docshub/jobs'
 
 let client: Resend | null = null
 let resolved = false
@@ -13,15 +14,21 @@ function getClient(): Resend | null {
   return client
 }
 
-/** Send a transactional email. Fail-soft: never throws into the caller. */
+/**
+ * Send a transactional email. Prefers the durable BullMQ queue (retries via the worker) when
+ * Redis is configured; otherwise sends directly via Resend. Fail-soft: never throws.
+ */
 export async function sendEmail(opts: {
   to: string
   subject: string
   html: string
 }): Promise<void> {
-  const c = getClient()
-  if (!c) return
   try {
+    const queued = await enqueueEmail(opts)
+    if (queued) return
+
+    const c = getClient()
+    if (!c) return
     await c.emails.send({
       from: process.env.EMAIL_FROM ?? 'noreply@docshub.local',
       to: opts.to,
@@ -29,6 +36,6 @@ export async function sendEmail(opts: {
       html: opts.html,
     })
   } catch {
-    // email delivery is best-effort here; a real worker would retry
+    // email delivery is best-effort at the request edge
   }
 }

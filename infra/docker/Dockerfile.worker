@@ -1,0 +1,21 @@
+# Email/job worker (BullMQ). Build context = repo root:
+#   docker build -f infra/docker/Dockerfile.worker -t docshub/worker .
+FROM node:20-slim AS base
+ENV PNPM_HOME=/pnpm
+ENV PATH="$PNPM_HOME:$PATH"
+RUN corepack enable
+WORKDIR /app
+
+FROM base AS pruner
+COPY . .
+RUN pnpm dlx turbo@^2 prune @docshub/jobs --docker
+
+FROM base AS builder
+COPY --from=pruner /app/out/json/ .
+RUN pnpm install --frozen-lockfile
+COPY --from=pruner /app/out/full/ .
+
+FROM builder AS runner
+ENV NODE_ENV=production
+USER node
+CMD ["pnpm", "--filter", "@docshub/jobs", "worker"]

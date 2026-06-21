@@ -1,15 +1,12 @@
 import { getRequestConfig } from 'next-intl/server'
+import { routing, type Locale } from './routing'
 
-/**
- * i18n groundwork. Single default locale for now (no locale routing), so statically-rendered
- * pages stay static. Next step (Q4): locale-prefixed routing + `setRequestLocale` +
- * additional `messages/<locale>.json` dictionaries. See docs/18-roadmap.md.
- */
-export const locales = ['en'] as const
-export const defaultLocale = 'en'
+export default getRequestConfig(async ({ requestLocale }) => {
+  const requested = await requestLocale
+  const locale: Locale = routing.locales.includes(requested as Locale)
+    ? (requested as Locale)
+    : routing.defaultLocale
 
-export default getRequestConfig(async () => {
-  const locale = defaultLocale
   return {
     locale,
     messages: (await import(`../messages/${locale}.json`)).default,
