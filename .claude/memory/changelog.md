@@ -73,11 +73,17 @@ Semantic Versioning once releases begin.
   entitlement-checked (redirects free users to `/pricing`). `DownloadControls` on the reading
   page. lint · typecheck · test · build green (29 unit tests).
 
+- **Phase 6 — AI Tools Directory** (2026-06-21): `/tools` listing with category + pricing
+  filters (URL-driven, server-rendered) and `/tools/[slug]` detail pages with `SoftwareApplication`
+  JSON-LD. Queries in `lib/queries/tools.ts`; presentation helpers in `lib/tools-format.ts`
+  (`pricingLabel`, `titleCase`, 2 unit tests); `ToolCard` component; `/tools` loading state.
+  Seed expanded with Cursor, ChatGPT, Perplexity, Midjourney (search already indexes tools).
+  lint · typecheck · test · build green (31 unit tests).
+
 ### Notes
 
-- Stripe/S3 flows need their env (`STRIPE_*`, `S3_*`) + the Compose stack (MinIO) to exercise
-  end-to-end. PDF/offline-package + category bundles are the next Phase-5 refinement (doc-zip
-  ships now). Up next: Phase 6 — AI Tools Directory.
+- Stripe/S3 flows need their env (`STRIPE_*`, `S3_*`) + the Compose stack to exercise end-to-end.
+  PDF/offline-package + category bundles remain a Phase-5 refinement. Up next: Phase 7 — Blog.
 - Data pages use `force-dynamic` so the build needs no live DB; dev/E2E need the Compose stack
   - `pnpm db:seed`. Custom MDX components (`<Callout>`, `<Tabs>`) and Typesense are the next
     Phase-2 refinements. `experimental.typedRoutes` deferred until all routes exist.
