@@ -63,3 +63,61 @@ export async function requestDocBundle(docId: string) {
   const url = await signedDownloadUrl(key, `${doc.slug}.zip`)
   redirect(url)
 }
+
+/** Zip every published page of every published doc in a category. Pro-only. */
+export async function requestCategoryBundle(categoryId: string) {
+  const session = await auth()
+  if (!session?.user) redirect('/sign-in')
+
+  const plan = await getCurrentPlan()
+  if (!canDownloadBundle(plan)) redirect('/pricing')
+
+  const category = await prisma.category.findUnique({
+    where: { id: categoryId },
+    include: {
+      docs: {
+        where: { status: 'PUBLISHED', deletedAt: null },
+        include: {
+          pages: {
+            where: { status: 'PUBLISHED', deletedAt: null },
+            orderBy: { order: 'asc' },
+            select: { order: true, slug: true, mdx: true },
+          },
+        },
+      },
+    },
+  })
+  if (!category) redirect('/docs')
+
+  const zip = new JSZip()
+  for (const doc of category.docs) {
+    const folder = zip.folder(doc.slug) ?? zip
+    for (const p of doc.pages) folder.file(pageFilename(p.order, p.slug), p.mdx)
+  }
+  const buffer = await zip.generateAsync({ type: 'nodebuffer' })
+
+  const key = downloadKey(session.user.id, 'CATEGORY', category.slug)
+  await uploadObject(key, buffer, 'application/zip')
+
+  await prisma.download.create({
+    data: {
+      userId: session.user.id,
+      kind: 'CATEGORY',
+      targetId: category.id,
+      s3Key: key,
+      expiresAt: new Date(Date.now() + 5 * 60 * 1000),
+    },
+  })
+  await prisma.auditLog.create({
+    data: {
+      actorId: session.user.id,
+      action: 'download.category',
+      entity: 'Category',
+      entityId: category.id,
+    },
+  })
+  await captureEvent('download', session.user.id, { kind: 'CATEGORY', categoryId: category.id })
+
+  const url = await signedDownloadUrl(key, `${category.slug}.zip`)
+  redirect(url)
+}

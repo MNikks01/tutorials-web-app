@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { adsDisabled } from '@docshub/shared'
+import { adsDisabled, canDownloadBundle } from '@docshub/shared'
 import { getDocCategories } from '@/lib/queries/docs'
 import { getCurrentPlan } from '@/lib/current-user'
+import { requestCategoryBundle } from '@/lib/downloads-actions'
 import { Breadcrumbs } from '@/components/breadcrumbs'
 import { AdSlot } from '@/components/ad-slot'
 
@@ -31,7 +32,19 @@ export default async function DocsIndexPage() {
         <div className="mt-10 space-y-10">
           {categories.map((category) => (
             <section key={category.id}>
-              <h2 className="mb-4 text-lg font-semibold">{category.name}</h2>
+              <div className="mb-4 flex items-center justify-between gap-3">
+                <h2 className="text-lg font-semibold">{category.name}</h2>
+                {canDownloadBundle(plan) ? (
+                  <form action={requestCategoryBundle.bind(null, category.id)}>
+                    <button
+                      type="submit"
+                      className="border-border hover:border-accent rounded-md border px-3 py-1 text-xs font-medium"
+                    >
+                      Download category (.zip)
+                    </button>
+                  </form>
+                ) : null}
+              </div>
               <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {category.docs.map((doc) => (
                   <li key={doc.id}>

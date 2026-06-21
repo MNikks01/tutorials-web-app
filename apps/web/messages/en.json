@@ -1,0 +1,16 @@
+{
+  "common": {
+    "rights": "All rights reserved."
+  },
+  "newsletter": {
+    "heading": "Subscribe to the newsletter",
+    "subtext": "New posts and docs, straight to your inbox."
+  },
+  "nav": {
+    "docs": "Docs",
+    "guides": "Guides",
+    "tools": "AI Tools",
+    "blog": "Blog",
+    "pricing": "Pricing"
+  }
+}
