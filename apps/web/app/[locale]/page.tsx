@@ -1,4 +1,5 @@
-import Link from 'next/link'
+import { getTranslations } from 'next-intl/server'
+import { Link } from '@/i18n/navigation'
 import { cn } from '@docshub/ui'
 import { site } from '@/lib/site'
 import { NewsletterForm } from '@/components/newsletter-form'
@@ -36,7 +37,8 @@ function Section({
   )
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  const t = await getTranslations('newsletter')
   return (
     <>
       {/* 1. Hero */}
@@ -166,10 +168,8 @@ export default function HomePage() {
       </Section>
 
       {/* 8. Newsletter */}
-      <Section title="Newsletter">
-        <p className="text-muted mb-4 text-sm">
-          Get new docs, guides, and AI-tools updates straight to your inbox.
-        </p>
+      <Section title={t('heading')}>
+        <p className="text-muted mb-4 text-sm">{t('subtext')}</p>
         <NewsletterForm source="landing" />
       </Section>
 

@@ -53,6 +53,19 @@ services:
       - '1025:1025'
       - '8025:8025'
 
+  # Email/job worker (BullMQ). Consumes the email queue from Redis.
+  worker:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.worker
+    env_file:
+      - ../../.env
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+    profiles: ['worker']
+
 volumes:
   pgdata:
   tsdata:

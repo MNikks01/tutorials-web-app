@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
 import { pricingLabel, titleCase } from '@/lib/tools-format'
 import type { PricingModel } from '@docshub/shared'
 

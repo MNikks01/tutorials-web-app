@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
 import { AI_TOOL_CATEGORIES, PRICING_MODELS } from '@docshub/shared'
 import type { AiToolCategory, PricingModel } from '@docshub/shared'
 import { getTools } from '@/lib/queries/tools'
