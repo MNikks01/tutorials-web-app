@@ -14,7 +14,7 @@ jobs:
     name: Lint · Typecheck · Test · Build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # pnpm version comes from package.json "packageManager" — do not also set it here
       # (pnpm/action-setup@v4 errors if specified in both places).
