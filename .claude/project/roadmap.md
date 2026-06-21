@@ -1,17 +1,22 @@
 # Roadmap
 
-## Build phases (execution order)
+> **Status: all 10 phases shipped + merged to `main`**, plus refinements (real Typesense
+> search, BullMQ email worker, newsletter double opt-in, category/PDF bundles, S3 media uploads,
+> i18n en/es). Phase → code map: `docs/19-implementation-status.md`; per-phase detail in
+> `memory/changelog.md`.
 
-1. **Landing Page** — marketing shell, design system, tokens, theming, SEO base.
-2. **Documentation Engine** — content model, MDX pipeline, reading UI, navigation, search.
-3. **Authentication** — Auth.js (email + Google + GitHub), profile, RBAC.
-4. **Subscriptions** — Stripe checkout/portal/webhooks, entitlements, ads gating.
-5. **Downloads** — single-page (free) + bundle/PDF/offline (paid), S3, signed URLs.
-6. **AI Tools Directory** — schema, listing/filtering, detail pages.
-7. **Blog Engine** — posts, categories, tags, comments, reactions, newsletter.
-8. **Admin Dashboard** — authoring CRUD, publish workflow, media, user mgmt.
-9. **Analytics** — PostHog funnels, dashboards, content insights.
-10. **Production Deployment** — k8s/Helm, CI/CD hardening, observability, launch.
+## Build phases (execution order — all ✅)
+
+1. ✅ **Landing Page** — marketing shell, design system, tokens, theming, SEO base.
+2. ✅ **Documentation Engine** — content model, MDX pipeline, reading UI, navigation, search.
+3. ✅ **Authentication** — Auth.js (email + Google + GitHub), profile, RBAC.
+4. ✅ **Subscriptions** — Stripe checkout/portal/webhooks, entitlements, ads gating.
+5. ✅ **Downloads** — single-page (free) + doc/category zip + PDF (paid), S3, signed URLs.
+6. ✅ **AI Tools Directory** — schema, listing/filtering, detail pages.
+7. ✅ **Blog Engine** — posts, categories, tags, comments, reactions, newsletter.
+8. ✅ **Admin Dashboard** — authoring CRUD, publish workflow, media, user mgmt.
+9. ✅ **Analytics** — PostHog events + admin content insights.
+10. ✅ **Production Deployment** — Docker, k8s/Helm, CI/CD, Sentry, deploy workflow.
 
 ## 12-month plan (quarters)
 

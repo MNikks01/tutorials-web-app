@@ -26,12 +26,16 @@ duplicated.
 | 16  | [Testing Strategy](./16-testing-strategy.md)               | Pyramid, coverage, critical flows                                    |
 | 17  | [Launch Plan](./17-launch-plan.md)                         | Go-to-market + readiness gates                                       |
 | 18  | [Roadmap (12-month)](./18-roadmap.md)                      | Phases, milestones, risks                                            |
+| 19  | [Implementation Status](./19-implementation-status.md)     | Phase → code traceability (what's shipped)                           |
 
 ## Reading order
 
 Start with **01 (PRD)** and **02 (TDD)**. Designers → 07, 08, 12. Engineers → 02–06, 13–16.
-Growth → 09, 10, 11, 17.
+Growth → 09, 10, 11, 17. Current state → **19**.
 
 ## Status
 
-Docs-first phase (2026-06-21). Implementation scaffolding not yet generated.
+**Implemented.** All 10 roadmap phases + documented refinements/follow-ups are merged to
+`main`. See [19 — Implementation Status](./19-implementation-status.md) for the phase → code
+map. These design docs describe the intended system; where a detail evolved during build, the
+code + `.claude/memory/changelog.md` are authoritative.

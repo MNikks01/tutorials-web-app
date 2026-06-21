@@ -5,6 +5,16 @@ Semantic Versioning once releases begin.
 
 ## [Unreleased]
 
+- Docs refresh: marked all roadmap phases complete; added `docs/19-implementation-status.md`
+  (phase → code map) and new skills (`prisma`, `auth`, `stripe`, `i18n`, `tailwind`); updated
+  `CLAUDE.md` / `tech-stack.md` / `folder-structure.md` for `packages/jobs`, i18n, and infra.
+
+## [0.1.0] — 2026-06-22
+
+First feature-complete cut: all 10 roadmap phases + refinements (Typesense search, BullMQ email
+worker, newsletter double opt-in, category/PDF bundles, S3 media uploads, i18n en/es) merged to
+`main`. Quality gate green; 49 unit tests + E2E specs. Details below.
+
 ### Added
 
 - `.claude/` operating system: CLAUDE.md, agents, skills, project knowledge base, prompts,
