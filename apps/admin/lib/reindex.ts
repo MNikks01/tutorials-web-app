@@ -49,6 +49,60 @@ export async function reindexTool(toolId: string, published: boolean): Promise<v
   }
 }
 
+/** One-shot backfill: index every published page, tool, and post. Returns the count indexed. */
+export async function reindexAll(): Promise<number> {
+  let count = 0
+
+  const pages = await prisma.page.findMany({
+    where: { status: 'PUBLISHED', deletedAt: null },
+    include: { doc: { select: { slug: true, category: { select: { name: true } } } } },
+  })
+  if (pages.length > 0) {
+    await indexDocuments(
+      pages.map((p) => ({
+        id: p.id,
+        type: 'page',
+        title: p.title,
+        body: p.mdx,
+        url: `/docs/${p.doc.slug}/${p.slug}`,
+        category: p.doc.category?.name,
+      })),
+    )
+    count += pages.length
+  }
+
+  const tools = await prisma.aiTool.findMany({ where: { status: 'PUBLISHED' } })
+  if (tools.length > 0) {
+    await indexDocuments(
+      tools.map((t) => ({
+        id: t.id,
+        type: 'tool',
+        title: t.name,
+        body: t.description,
+        url: `/tools/${t.slug}`,
+        category: t.category,
+      })),
+    )
+    count += tools.length
+  }
+
+  const posts = await prisma.post.findMany({ where: { status: 'PUBLISHED', deletedAt: null } })
+  if (posts.length > 0) {
+    await indexDocuments(
+      posts.map((p) => ({
+        id: p.id,
+        type: 'post',
+        title: p.title,
+        body: p.mdx,
+        url: `/blog/${p.slug}`,
+      })),
+    )
+    count += posts.length
+  }
+
+  return count
+}
+
 export async function reindexPost(postId: string, published: boolean): Promise<void> {
   try {
     if (!published) return deleteFromIndex(postId)

@@ -19,6 +19,7 @@
     "@docshub/auth": "workspace:*",
     "@docshub/content": "workspace:*",
     "@docshub/database": "workspace:*",
+    "@docshub/jobs": "workspace:*",
     "@docshub/shared": "workspace:*",
     "@docshub/ui": "workspace:*",
     "next": "^15.0.0",

@@ -30,7 +30,7 @@ jobs:
       packages: write
     strategy:
       matrix:
-        app: [web, admin]
+        app: [web, admin, worker]
     steps:
       - uses: actions/checkout@v4
 

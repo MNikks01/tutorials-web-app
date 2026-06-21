@@ -26,6 +26,13 @@ admin:
     requests: { cpu: 100m, memory: 256Mi }
     limits: { cpu: '500m', memory: 512Mi }
 
+worker:
+  enabled: true
+  replicaCount: 1
+  resources:
+    requests: { cpu: 50m, memory: 128Mi }
+    limits: { cpu: '500m', memory: 256Mi }
+
 ingress:
   enabled: true
   className: nginx
