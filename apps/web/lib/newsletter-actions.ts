@@ -2,6 +2,7 @@
 
 import { prisma } from '@docshub/database'
 import { newsletterSchema } from '@docshub/shared'
+import { captureEvent } from './analytics'
 
 export interface NewsletterState {
   ok: boolean
@@ -28,5 +29,6 @@ export async function subscribeNewsletter(
     create: { email: parsed.data.email, source: parsed.data.source, status: 'PENDING' },
   })
 
+  await captureEvent('newsletter_signup', parsed.data.email, { source: parsed.data.source })
   return { ok: true, message: 'Almost there — check your inbox to confirm.' }
 }

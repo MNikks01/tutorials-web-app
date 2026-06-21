@@ -9,6 +9,7 @@ const nav: [string, string][] = [
   ['Docs', '/docs'],
   ['Posts', '/posts'],
   ['AI Tools', '/tools'],
+  ['Analytics', '/analytics'],
   ['Users', '/users'],
 ]
 

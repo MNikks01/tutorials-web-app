@@ -3,6 +3,7 @@ import type Stripe from 'stripe'
 import { prisma } from '@docshub/database'
 import { getStripe } from '@/lib/stripe'
 import { mapStripeStatus, entitlementForStatus } from '@/lib/billing'
+import { captureEvent } from '@/lib/analytics'
 
 export const dynamic = 'force-dynamic'
 
@@ -103,4 +104,5 @@ async function syncSubscription(sub: Stripe.Subscription) {
       entityId: sub.id,
     },
   })
+  await captureEvent(`subscription_${status.toLowerCase()}`, userId, { priceId })
 }

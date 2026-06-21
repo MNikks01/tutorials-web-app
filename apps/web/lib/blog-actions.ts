@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation'
 import { prisma } from '@docshub/database'
 import { commentSchema } from '@docshub/shared'
 import { auth } from '@/auth'
+import { captureEvent } from './analytics'
 
 /** Add a comment to a post (authed). Re-renders the post page on success. */
 export async function addComment(formData: FormData) {
@@ -27,6 +28,7 @@ export async function addComment(formData: FormData) {
     },
   })
 
+  await captureEvent('comment_created', session.user.id, { postId: parsed.data.postId })
   revalidatePath(`/blog/${String(formData.get('slug'))}`)
 }
 
