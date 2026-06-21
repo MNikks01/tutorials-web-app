@@ -98,11 +98,20 @@ Semantic Versioning once releases begin.
   tests). Admin sign-in + denied pages + auth route. lint · typecheck · test · build green
   (39 unit tests).
 
+- **Phase 9 — Analytics** (2026-06-21): PostHog wiring. Client `Analytics` component (Suspense-
+  wrapped, no-ops without a key) captures `$pageview` on route changes — `/` stays static.
+  Fail-soft server-side `captureEvent` (`lib/analytics.ts`, lazy, never throws/blocks) wired into
+  conversion flows: `newsletter_signup`, `comment_created`, `download`, and
+  `subscription_*` (webhook). Admin **content-insights** page (`/analytics`): DB-derived KPIs
+  (users, paid subscribers, free→paid conversion, downloads, subscribers) + most-downloaded docs.
+  `conversionRate` helper in `@docshub/shared` + 2 unit tests. lint · typecheck · test · build
+  green (41 unit tests).
+
 ### Notes
 
-- Media uploads (S3 presign) and rich MDX editing are Phase-8 refinements (create + status
-  workflow ship now). Admin and web share the session via the same cookie in prod (separate
-  origins in dev). Up next: Phase 9 — Analytics.
+- Media uploads (S3 presign) + rich MDX editing remain admin refinements. Analytics needs
+  `NEXT_PUBLIC_POSTHOG_KEY` to send; everything no-ops safely without it. Up next: Phase 10 —
+  Production Deployment (Docker, k8s/Helm, CI/CD hardening).
 - Data pages use `force-dynamic` so the build needs no live DB; dev/E2E need the Compose stack
   - `pnpm db:seed`. Custom MDX components (`<Callout>`, `<Tabs>`) and Typesense are the next
     Phase-2 refinements. `experimental.typedRoutes` deferred until all routes exist.

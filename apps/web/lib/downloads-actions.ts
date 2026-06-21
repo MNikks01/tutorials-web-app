@@ -8,6 +8,7 @@ import { auth } from '@/auth'
 import { getCurrentPlan } from '@/lib/current-user'
 import { uploadObject, signedDownloadUrl } from '@/lib/storage'
 import { downloadKey } from '@/lib/downloads'
+import { captureEvent } from '@/lib/analytics'
 
 function pageFilename(order: number, slug: string): string {
   return `${String(order).padStart(2, '0')}-${slug}.md`
@@ -57,6 +58,7 @@ export async function requestDocBundle(docId: string) {
   await prisma.auditLog.create({
     data: { actorId: session.user.id, action: 'download.doc', entity: 'Doc', entityId: doc.id },
   })
+  await captureEvent('download', session.user.id, { kind: 'DOC', docId: doc.id })
 
   const url = await signedDownloadUrl(key, `${doc.slug}.zip`)
   redirect(url)
