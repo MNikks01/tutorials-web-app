@@ -1,0 +1,16 @@
+{
+  "common": {
+    "rights": "Todos los derechos reservados."
+  },
+  "newsletter": {
+    "heading": "Suscríbete al boletín",
+    "subtext": "Nuevos artículos y documentación, directo a tu bandeja."
+  },
+  "nav": {
+    "docs": "Documentos",
+    "guides": "Guías",
+    "tools": "Herramientas IA",
+    "blog": "Blog",
+    "pricing": "Precios"
+  }
+}

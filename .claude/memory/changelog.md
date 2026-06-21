@@ -131,12 +131,25 @@ Semantic Versioning once releases begin.
     routing is the next step.
   - lint · typecheck · test · build green (45 unit tests).
 
+- **Follow-ups** (2026-06-21): closed the three remaining items.
+  - **Email/job worker:** new `@docshub/jobs` package — BullMQ email queue + worker process
+    (retries/exponential backoff). `enqueueEmail` returns false without Redis so `sendEmail`
+    falls back to a direct Resend send (+ unit test). `infra/docker/Dockerfile.worker` + Helm
+    `worker-deployment`; deploy workflow builds the worker image.
+  - **Typesense backfill:** `reindexAll` + an ADMIN-gated "Reindex all content" action/button on
+    admin `/analytics`.
+  - **i18n locale routing:** full next-intl routing — `routing.ts` (en + es, `as-needed` prefix),
+    `middleware.ts`, navigation helpers, routes moved under `app/[locale]/` (API/sitemap/robots/
+    rss/llms stay at root), `NextIntlClientProvider` + `setRequestLocale` + `generateStaticParams`
+    (locale pages stay SSG `●`), `messages/{en,es}.json`, and a header `LocaleSwitcher`.
+  - lint · typecheck · test · build green (46 unit tests).
+
 ### Notes
 
 - Deploy needs cluster secrets (`KUBE_CONFIG`, app env Secret) + a registry; Helm chart still
   unvalidated locally (no `helm` CLI) — render with `helm template` before first deploy.
-  Remaining: locale-prefixed routing + translated content (i18n), a durable email/job worker
-  (current sends are fire-and-forget), and Typesense initial backfill of existing content.
+  i18n chrome (header/footer/switcher) is locale-aware; deep content links still resolve to the
+  default locale (convert remaining `next/link` → `@/i18n/navigation` as content is translated).
 - Data pages use `force-dynamic` so the build needs no live DB; dev/E2E need the Compose stack
   - `pnpm db:seed`. Custom MDX components (`<Callout>`, `<Tabs>`) and Typesense are the next
     Phase-2 refinements. `experimental.typedRoutes` deferred until all routes exist.
