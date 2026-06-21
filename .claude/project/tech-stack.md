@@ -9,8 +9,9 @@ file wins (and the other file should be corrected).
 - **React** + **TypeScript** (strict).
 - **TailwindCSS** — utility-first styling, design tokens via CSS variables.
 - **shadcn/ui** — accessible Radix-based component primitives, owned in `packages/ui`.
-- **next-mdx-remote / MDX** — documentation content rendering.
+- **react-markdown + remark/rehype** — content rendering (code highlight, heading anchors).
 - **next-themes** — light/dark theming.
+- **next-intl** — i18n with locale-prefixed routing (`app/[locale]`, en/es).
 
 ## Backend
 
@@ -22,8 +23,9 @@ file wins (and the other file should be corrected).
 
 - **PostgreSQL** — primary relational store.
 - **Prisma** — ORM, migrations, type-safe client (`packages/database`).
-- **Redis** — caching, rate limiting, session/job coordination.
-- **Typesense** — full-text + typo-tolerant docs search.
+- **Redis** — caching, rate limiting, and the BullMQ job queue.
+- **BullMQ** — durable email/job worker (`packages/jobs`); falls back to direct send w/o Redis.
+- **Typesense** — full-text + typo-tolerant search (Postgres `contains` fallback when unset).
 
 ## Platform services
 

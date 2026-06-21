@@ -1,49 +1,48 @@
 # Folder Structure (Turborepo)
 
+As built (the original planned tree used route groups that were not used; this reflects reality).
+
 ```
 docshub/
 ├── apps/
 │   ├── web/                      # Public reading + SaaS (Next.js App Router)
 │   │   ├── app/
-│   │   │   ├── (marketing)/      # landing, pricing, about
-│   │   │   ├── docs/[slug]/[...path]/
-│   │   │   ├── guides/[slug]/
-│   │   │   ├── tools/[[...filter]]/
-│   │   │   ├── blog/[slug]/
-│   │   │   ├── (account)/        # profile, bookmarks, history, billing
-│   │   │   ├── api/              # route handlers (v1, billing, webhooks)
-│   │   │   ├── sitemap.ts | robots.ts | rss/ | llms.txt/route.ts
-│   │   │   └── layout.tsx
+│   │   │   ├── [locale]/         # localized pages (i18n routing)
+│   │   │   │   ├── page.tsx (landing)  layout.tsx  providers.tsx
+│   │   │   │   ├── docs/[slug]/[pageSlug]/   blog/[slug]/   tools/[slug]/
+│   │   │   │   ├── account/  sign-in/  pricing/  search/
+│   │   │   ├── api/             # v1, billing, webhooks, downloads, newsletter, auth, healthz
+│   │   │   ├── sitemap.ts  robots.ts  rss.xml/  llms.txt/   # un-localized (root)
+│   │   │   ├── globals.css  layout.tsx (passthrough root)
+│   │   ├── i18n/ (routing, request, navigation)   messages/{en,es}.json
+│   │   ├── middleware.ts   instrumentation.ts   instrumentation-client.ts
 │   │   ├── components/           # app-specific (composed from packages/ui)
-│   │   ├── lib/                  # server actions, data loaders, cache
-│   │   └── tests/                # vitest + playwright
+│   │   ├── lib/                  # server actions, data loaders, integrations
+│   │   └── e2e/                  # playwright
 │   └── admin/                    # Authoring dashboard (Next.js, RBAC-gated)
-│       ├── app/(dashboard)/ ...  # content CRUD, analytics, users
-│       └── ...
+│       ├── app/(dashboard)/      # overview, docs, posts, tools, media, analytics, users
+│       ├── app/{sign-in,denied,api/auth}/   auth.ts
+│       └── lib/ (actions, auth-guard, reindex, media-actions, storage)
 │
 ├── packages/
-│   ├── ui/                       # design system: shadcn/ui, tokens, primitives
-│   │   ├── src/components/  src/tokens/  src/styles/
-│   ├── database/                 # Prisma
-│   │   ├── prisma/schema.prisma  prisma/migrations/  seed.ts
-│   │   └── src/client.ts
-│   ├── auth/                     # Auth.js config, RBAC, session helpers
-│   ├── content/                  # MDX pipeline, TOC, reading-time, search indexer
-│   ├── shared/                   # types, Zod schemas, constants, utils
-│   └── config/                   # eslint-config, tsconfig, tailwind preset, prettier
+│   ├── ui/                       # design system: tokens, primitives, cn
+│   ├── database/                 # Prisma schema + client + seed
+│   ├── auth/                     # @docshub/auth/config (NextAuth) + RBAC helpers
+│   ├── content/                  # MDX/TOC pipeline + Typesense indexer
+│   ├── shared/                   # types, Zod schemas, entitlements, utils
+│   ├── jobs/                     # BullMQ email queue + worker
+│   └── config/                   # eslint-config, tsconfig, tailwind preset
 │
 ├── infra/
-│   ├── docker/                   # Dockerfiles per app
-│   ├── compose/                  # docker-compose.*.yml (local/dev)
-│   ├── k8s/                      # manifests
-│   ├── helm/                     # charts
+│   ├── docker/                   # Dockerfile.{web,admin,worker}
+│   ├── compose/                  # docker-compose.{dev,prod}.yml
+│   ├── k8s/                      # base namespaces
+│   ├── helm/                     # chart: deployments, ingress, migration Job, HPA
 │   └── nginx/                    # reverse proxy config
 │
-├── .github/workflows/           # CI/CD, codeql, container-scan
-├── .claude/                     # AI operating manual (this system)
-├── .agents/                     # product team role definitions
-├── docs/                        # human product docs (PRD, TDD, diagrams)
-├── turbo.json  pnpm-workspace.yaml  package.json  .nvmrc
+├── .github/workflows/           # ci.yml, deploy.yml   ·   dependabot.yml
+├── .claude/  .agents/  docs/    # operating manual · team roles · product docs
+├── turbo.json  pnpm-workspace.yaml  package.json  .nvmrc  .coderabbit.yaml
 └── README.md
 ```
 

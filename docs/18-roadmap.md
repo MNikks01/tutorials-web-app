@@ -2,20 +2,26 @@
 
 Aligned with `.claude/project/roadmap.md`. Adds milestones, risks, and future enhancements.
 
+> **Status: all 10 phases shipped + merged to `main`** (plus the documented refinements and
+> follow-ups). Phase → code traceability: [19 — Implementation Status](./19-implementation-status.md).
+
 ## 1. Build phases (execution order)
 
-| #   | Phase                 | Outcome                                                         |
-| --- | --------------------- | --------------------------------------------------------------- |
-| 1   | Landing Page          | Marketing shell, design system + tokens, theming, SEO base      |
-| 2   | Documentation Engine  | Content model, MDX pipeline, reading UI, nav, search            |
-| 3   | Authentication        | Auth.js (email/Google/GitHub), profile, RBAC                    |
-| 4   | Subscriptions         | Stripe checkout/portal/webhooks, entitlements, ad gating        |
-| 5   | Downloads             | Single-page (free) + bundle/PDF/offline (paid), S3, signed URLs |
-| 6   | AI Tools Directory    | Schema, listing/filtering, detail pages                         |
-| 7   | Blog Engine           | Posts, categories, tags, comments, reactions, newsletter        |
-| 8   | Admin Dashboard       | Authoring CRUD, publish workflow, media, user mgmt              |
-| 9   | Analytics             | PostHog funnels, dashboards, content insights                   |
-| 10  | Production Deployment | k8s/Helm, CI/CD hardening, observability, launch                |
+| #   | Phase                 | Status | Outcome                                                             |
+| --- | --------------------- | ------ | ------------------------------------------------------------------- |
+| 1   | Landing Page          | ✅     | Marketing shell, design system + tokens, theming, SEO base          |
+| 2   | Documentation Engine  | ✅     | Content model, MDX pipeline, reading UI, nav, search                |
+| 3   | Authentication        | ✅     | Auth.js (email/Google/GitHub), profile, RBAC                        |
+| 4   | Subscriptions         | ✅     | Stripe checkout/portal/webhooks, entitlements, ad gating            |
+| 5   | Downloads             | ✅     | Single-page (free) + doc/category zip + PDF (paid), S3, signed URLs |
+| 6   | AI Tools Directory    | ✅     | Schema, listing/filtering, detail pages                             |
+| 7   | Blog Engine           | ✅     | Posts, categories, tags, comments, reactions, newsletter            |
+| 8   | Admin Dashboard       | ✅     | Authoring CRUD, publish workflow, media, user mgmt                  |
+| 9   | Analytics             | ✅     | PostHog events + admin content insights                             |
+| 10  | Production Deployment | ✅     | Docker, k8s/Helm, CI/CD, Sentry, deploy workflow                    |
+
+**Post-roadmap (also shipped):** real Typesense search, durable BullMQ email worker, newsletter
+double opt-in, category/PDF bundles, S3 media uploads, and i18n locale routing (en/es).
 
 ## 2. Quarterly plan
 

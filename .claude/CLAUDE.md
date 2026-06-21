@@ -42,26 +42,32 @@ Read-first experience: clean, minimal, calm, distraction-free. WCAG AA, light + 
 Next.js (App Router) · React · TypeScript · TailwindCSS · shadcn/ui · PostgreSQL · Prisma ·
 Auth.js · Stripe · AWS S3 · Typesense · Redis · Resend · PostHog · Sentry · Turborepo.
 
-Full detail: `project/tech-stack.md`. **This governs the product.** The `skills/` folder
-also contains general references (Express, MongoDB, Firebase) used as capability knowledge;
-they are NOT the product stack unless `tech-stack.md` says so.
+Full detail: `project/tech-stack.md`. **This governs the product.** The `skills/` folder has
+product-stack references (`react`, `nextjs`, `typescript`, `prisma`, `auth`, `stripe`, `i18n`,
+`tailwind`, `docker`, `testing`, `accessibility`) plus general capability docs (`express`,
+`mongodb`, `firebase`, `nodejs`) that are NOT the product stack unless `tech-stack.md` says so.
 
 ---
 
 ## Repository map
 
 ```
-apps/web        Public reading + SaaS app (Next.js)
-apps/admin      Admin/authoring dashboard (Next.js)
+apps/web        Public reading + SaaS app (Next.js, i18n en/es under app/[locale])
+apps/admin      Admin/authoring dashboard (Next.js, RBAC)
 packages/ui     Shared design system (shadcn/ui + tokens)
-packages/database  Prisma schema + client + migrations
-packages/auth   Auth.js config + RBAC helpers
-packages/content   MDX pipeline, TOC, search indexing
-packages/shared    Types, Zod schemas, utils
+packages/database  Prisma schema + client + seed
+packages/auth   Auth.js shared config (@docshub/auth/config) + RBAC helpers
+packages/content   MDX/TOC pipeline + Typesense indexer
+packages/shared    Types, Zod schemas, entitlements, utils
+packages/jobs      BullMQ email/job queue + worker
 packages/config    eslint/tsconfig/tailwind presets
+infra/          docker (web/admin/worker), compose, helm, k8s, nginx
 ```
 
 Full tree + rationale: `project/folder-structure.md`.
+
+**Build status:** all 10 roadmap phases + refinements/follow-ups are shipped to `main`. See
+`memory/changelog.md` and `../docs/19-implementation-status.md`.
 
 ---
 
