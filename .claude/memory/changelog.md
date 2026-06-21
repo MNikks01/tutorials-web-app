@@ -64,10 +64,20 @@ Semantic Versioning once releases begin.
   `Entitlement`, so premium content + downloads unlock automatically once a subscription is active.
 - **lint · typecheck · test · build** all green; `/` remains static.
 
+- **Phase 5 — Downloads** (2026-06-21): single-page download (free) + full-doc bundle (Pro).
+  Pure access logic (`lib/downloads.ts` — `canDownloadKind` + `downloadKey`, 3 unit tests).
+  Lazy S3 client (`lib/storage.ts`, MinIO-compatible, no creds at build) with `uploadObject` +
+  short-lived signed download URLs. `GET /api/downloads/page` streams a page as `.md`
+  (premium pages gated → 402). `requestDocBundle` server action zips all published pages
+  (JSZip) → uploads to S3 → records `Download` + `AuditLog` → redirects to a signed URL;
+  entitlement-checked (redirects free users to `/pricing`). `DownloadControls` on the reading
+  page. lint · typecheck · test · build green (29 unit tests).
+
 ### Notes
 
-- Downloads (Phase 5) land next per `docs/18-roadmap.md`. Webhook + Stripe flows require
-  `STRIPE_*` env + `stripe listen` (or a real endpoint) to exercise end-to-end.
+- Stripe/S3 flows need their env (`STRIPE_*`, `S3_*`) + the Compose stack (MinIO) to exercise
+  end-to-end. PDF/offline-package + category bundles are the next Phase-5 refinement (doc-zip
+  ships now). Up next: Phase 6 — AI Tools Directory.
 - Data pages use `force-dynamic` so the build needs no live DB; dev/E2E need the Compose stack
   - `pnpm db:seed`. Custom MDX components (`<Callout>`, `<Tabs>`) and Typesense are the next
     Phase-2 refinements. `experimental.typedRoutes` deferred until all routes exist.

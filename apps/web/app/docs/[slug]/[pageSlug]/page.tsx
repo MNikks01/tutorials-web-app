@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { extractToc } from '@docshub/content'
-import { canReadPremium } from '@docshub/shared'
+import { canReadPremium, canDownloadBundle } from '@docshub/shared'
 import { getDocBySlug, getPage } from '@/lib/queries/docs'
 import { getCurrentPlan } from '@/lib/current-user'
 import { buildSidebar, flattenPages, adjacentPages } from '@/lib/docs-nav'
@@ -12,6 +12,7 @@ import { Breadcrumbs } from '@/components/breadcrumbs'
 import { MarkdownContent } from '@/components/markdown'
 import { ReadingProgress } from '@/components/reading-progress'
 import { Paywall } from '@/components/paywall'
+import { DownloadControls } from '@/components/download-controls'
 
 export const dynamic = 'force-dynamic'
 
@@ -71,6 +72,16 @@ export default async function DocPage({ params }: { params: Params }) {
           />
           <h1 className="mt-4 text-3xl font-bold tracking-tight">{page.title}</h1>
           <p className="text-muted mt-1 text-sm">{page.readingTime} min read</p>
+
+          <div className="mt-4">
+            <DownloadControls
+              docId={data.doc.id}
+              docSlug={slug}
+              pageSlug={pageSlug}
+              locked={locked}
+              canBundle={canDownloadBundle(plan)}
+            />
+          </div>
 
           <div className="mt-8 max-w-prose">
             {locked ? <Paywall /> : <MarkdownContent source={page.mdx} />}
