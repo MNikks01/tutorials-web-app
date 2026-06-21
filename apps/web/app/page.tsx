@@ -1,6 +1,7 @@
 import Link from 'next/link'
-import { Callout, cn } from '@docshub/ui'
+import { cn } from '@docshub/ui'
 import { site } from '@/lib/site'
+import { NewsletterForm } from '@/components/newsletter-form'
 
 const featuredDocs = ['Docker', 'Kubernetes', 'React', 'Next.js', 'TypeScript', 'AWS']
 const popularGuides = ['Install Docker', 'Setup Claude Code', 'Setup Cursor', 'Setup MCP Servers']
@@ -166,9 +167,10 @@ export default function HomePage() {
 
       {/* 8. Newsletter */}
       <Section title="Newsletter">
-        <Callout variant="tip" title="Stay in the loop">
-          Get new docs, guides, and AI-tools updates. (Signup wired in Phase 7.)
-        </Callout>
+        <p className="text-muted mb-4 text-sm">
+          Get new docs, guides, and AI-tools updates straight to your inbox.
+        </p>
+        <NewsletterForm source="landing" />
       </Section>
 
       {/* 9. Footer is rendered by the root layout */}

@@ -80,10 +80,20 @@ Semantic Versioning once releases begin.
   Seed expanded with Cursor, ChatGPT, Perplexity, Midjourney (search already indexes tools).
   lint · typecheck · test · build green (31 unit tests).
 
+- **Phase 7 — Blog Engine** (2026-06-21): `/blog` listing (tag filter) + `/blog/[slug]` detail
+  with MDX render, `BlogPosting` JSON-LD, author/date/reading-time, tags, **reactions**
+  (👍❤️🚀 toggle), threaded **comments**, and **related posts**. Pure logic: `lib/comments.ts`
+  (`buildCommentTree`) + `lib/reactions.ts` (`aggregateReactions`) — 5 unit tests. Server actions
+  `lib/blog-actions.ts` (addComment, toggleReaction — authed, revalidate) and
+  `lib/newsletter-actions.ts` (double-opt-in via `useActionState`). `NewsletterForm` wired into
+  landing + blog; `/rss.xml` feed. Seed adds an AI-Engineering post + MCP tag. lint · typecheck ·
+  test · build green (36 unit tests); `/` stays static.
+
 ### Notes
 
-- Stripe/S3 flows need their env (`STRIPE_*`, `S3_*`) + the Compose stack to exercise end-to-end.
-  PDF/offline-package + category bundles remain a Phase-5 refinement. Up next: Phase 7 — Blog.
+- Stripe/S3 flows need their env + the Compose stack to exercise end-to-end. Comment moderation,
+  reply forms, and the email-send worker (newsletter confirm) are later refinements. Up next:
+  Phase 8 — Admin Dashboard.
 - Data pages use `force-dynamic` so the build needs no live DB; dev/E2E need the Compose stack
   - `pnpm db:seed`. Custom MDX components (`<Callout>`, `<Tabs>`) and Typesense are the next
     Phase-2 refinements. `experimental.typedRoutes` deferred until all routes exist.
