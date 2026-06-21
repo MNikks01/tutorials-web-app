@@ -1,0 +1,46 @@
+# Single-host production-style compose (built images + datastores + nginx).
+# Real prod uses Kubernetes/Helm (infra/helm). Provide env via a .env file.
+services:
+  web:
+    image: ghcr.io/mnikks01/web:latest
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.web
+    env_file: .env
+    expose: ['3000']
+    restart: unless-stopped
+    depends_on: [postgres, redis]
+
+  admin:
+    image: ghcr.io/mnikks01/admin:latest
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.admin
+    env_file: .env
+    expose: ['3001']
+    restart: unless-stopped
+    depends_on: [postgres, redis]
+
+  nginx:
+    image: nginx:1.27-alpine
+    volumes:
+      - ../nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    ports: ['80:80']
+    depends_on: [web, admin]
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: docshub
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-docshub}
+      POSTGRES_DB: docshub
+    volumes: ['pgdata:/var/lib/postgresql/data']
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+volumes:
+  pgdata:

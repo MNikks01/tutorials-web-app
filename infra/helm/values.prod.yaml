@@ -1,0 +1,14 @@
+image:
+  tag: latest
+web:
+  replicaCount: 3
+  autoscaling:
+    enabled: true
+    minReplicas: 3
+    maxReplicas: 10
+admin:
+  replicaCount: 2
+ingress:
+  webHost: docshub.example.com
+  adminHost: admin.docshub.example.com
+  tls: true

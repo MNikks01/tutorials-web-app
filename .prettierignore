@@ -1,0 +1,8 @@
+# Helm templates are Go-templated YAML — not valid YAML for Prettier.
+infra/helm/templates/
+
+# Generated / vendored
+pnpm-lock.yaml
+**/.next/
+**/dist/
+**/coverage/

@@ -1,0 +1,14 @@
+**/node_modules
+**/.next
+**/.turbo
+**/dist
+**/coverage
+**/.git
+**/.github
+**/*.log
+**/.env
+**/.env.*
+!**/.env.example
+**/playwright-report
+**/test-results
+**/.DS_Store

@@ -1,0 +1,10 @@
+# Base namespaces. Helm releases target these (e.g. helm upgrade ... --namespace prod).
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: staging
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: prod

@@ -1,0 +1,29 @@
+{{- if .Values.migrations.enabled }}
+# Pre-deploy migration job. Run as an additive, backward-compatible step before the rollout
+# so old + new app versions coexist (see .claude/commands/release.md).
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Release.Name }}-migrate-{{ .Release.Revision }}
+  labels:
+    {{- include "docshub.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": pre-upgrade,pre-install
+    "helm.sh/hook-weight": "-5"
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
+spec:
+  backoffLimit: 2
+  template:
+    metadata:
+      labels:
+        {{- include "docshub.labels" . | nindent 8 }}
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migrate
+          image: {{ include "docshub.webImage" . }}
+          command: ["node_modules/.bin/prisma", "migrate", "deploy", "--schema", "packages/database/prisma/schema.prisma"]
+          envFrom:
+            - secretRef:
+                name: {{ .Values.envSecret }}
+{{- end }}
