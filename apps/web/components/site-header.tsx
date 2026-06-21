@@ -1,0 +1,32 @@
+import Link from 'next/link'
+import { site } from '@/lib/site'
+import { ThemeToggle } from './theme-toggle'
+import { AuthNav } from './auth-nav'
+
+export function SiteHeader() {
+  return (
+    <header className="border-border bg-bg/80 sticky top-0 z-40 border-b backdrop-blur">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
+        <div className="flex items-center gap-6">
+          <Link href="/" className="font-semibold">
+            {site.name}
+          </Link>
+          <nav aria-label="Primary" className="hidden gap-4 md:flex">
+            {site.nav.map((item) => (
+              <Link key={item.href} href={item.href} className="text-muted hover:text-fg text-sm">
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+        <div className="flex items-center gap-3">
+          <Link href="/search" aria-label="Search" className="text-muted hover:text-fg text-sm">
+            Search
+          </Link>
+          <AuthNav />
+          <ThemeToggle />
+        </div>
+      </div>
+    </header>
+  )
+}

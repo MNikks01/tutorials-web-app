@@ -1,0 +1,78 @@
+# Changelog
+
+Human-readable history of notable changes. Newest first. Follows Keep a Changelog +
+Semantic Versioning once releases begin.
+
+## [Unreleased]
+
+### Added
+
+- `.claude/` operating system: CLAUDE.md, agents, skills, project knowledge base, prompts,
+  memory, commands, templates.
+- `.agents/` product team role definitions.
+- Initial architecture, database schema, API contracts, folder structure, tech stack, and
+  roadmap documentation (2026-06-21).
+- `docs/` product documentation set (19 files): PRD, TDD, architecture/ER/flow/CI-CD diagrams
+  (Mermaid), schema, API contracts, folder structure, user flows, wireframes, SEO,
+  AI-discoverability, content strategy, design system, DevOps, monitoring, security, testing,
+  launch plan, and 12-month roadmap (2026-06-21).
+
+- Turborepo monorepo scaffold (2026-06-21): root config (pnpm workspace, turbo, tsconfig base,
+  prettier, .npmrc, .env.example); `packages/{config,shared,database,auth,content,ui}`;
+  `apps/{web,admin}` (Next.js 15 + React 19, Tailwind v3 + design tokens, theming, RBAC).
+- Full Prisma schema (`packages/database`) matching the documented data model + seed script.
+- Phase 1 landing page (`apps/web`): hero + 9 sections, header/footer, theme toggle, skip link,
+  and SEO/AI routes (`robots.ts`, `sitemap.ts`, `llms.txt`, `/api/healthz`).
+- CI workflow (`.github/workflows/ci.yml`), Dependabot, local Docker Compose
+  (Postgres/Redis/Typesense/MinIO/Mailpit).
+- 16 unit tests passing (entitlements, RBAC, cn, TOC). Verified green:
+  **lint · typecheck · test · build** all pass across the workspace.
+
+- **Phase 2 — Documentation Engine** (2026-06-21): content data layer (`lib/queries/docs.ts`),
+  pure nav logic (`lib/docs-nav.ts` — sidebar grouping + flat reading order + prev/next, unit
+  tested), and the 3-pane reading experience: `/docs` index, `/docs/[slug]` (redirects to first
+  page), `/docs/[slug]/[pageSlug]` reader with sidebar nav, breadcrumbs, prev/next, TOC,
+  reading-progress bar, markdown rendering (react-markdown + GFM + rehype-slug, anchors matched
+  to `@docshub/content` TOC via github-slugger), code-copy button, theme-aware syntax
+  highlighting, and premium paywall gating (`canReadPremium`, free-user stub until Phase 3/4).
+- Search foundation: `lib/search.ts` (Postgres `contains` fallback, Typesense-swappable),
+  `/api/v1/search` (Zod-validated), `/search` page, header Search link.
+- Docs section `loading`/`error`/`not-found` states. Reading-flow E2E (`e2e/docs.spec.ts`).
+- 21 unit tests passing; **lint · typecheck · test · build** all green.
+
+- **Phase 3 — Authentication** (2026-06-21): Auth.js (NextAuth v5) wired in `apps/web/auth.ts`
+  with the Prisma adapter + database sessions. Providers (GitHub, Google, Resend email magic
+  link) are enabled per-env so dev runs without every secret. Role added to the session via the
+  `session` callback; `next-auth.d.ts` augments `Session.user` with `id` + `role`.
+  `lib/current-user.ts` now returns the real session (replacing the Phase-2 stub) and resolves
+  the plan from `Entitlement` (FREE until Phase 4). Added `/sign-in` (provider buttons via
+  server actions + email magic link), protected `/account` page, `/api/auth/[...nextauth]`
+  handler, and a client `AuthNav` in the header. Marketing/docs pages stay statically rendered
+  by reading auth state client-side (`SessionProvider` + `useSession`).
+- Fixed `next-auth` v5 + pnpm `TS2742` portability error by setting `declaration:false` in the
+  Next.js tsconfig preset (apps don't emit declarations).
+- **lint · typecheck · test · build** all green; `/` remains static.
+
+- **Phase 4 — Subscriptions** (2026-06-21): Stripe billing. Lazy Stripe client (`lib/stripe.ts`,
+  no key needed at build); pure entitlement mapping (`lib/billing.ts` — Stripe status → DB enum +
+  entitlement flags, 6 unit tests). Checkout + Billing Portal server actions
+  (`lib/billing-actions.ts`); signature-verified, idempotent webhook
+  (`/api/webhooks/stripe`) that syncs `Subscription` → `Entitlement` and writes an `AuditLog`.
+  Real `/pricing` page (Free vs Pro; Sign-in / Upgrade / Manage-billing by state); account page
+  gains Upgrade/Manage-billing. Ads gating wired: `AdSlot` shown to free users on `/docs`,
+  hidden when `adsDisabled` (active subscribers). `getCurrentPlan` already resolves PRO from
+  `Entitlement`, so premium content + downloads unlock automatically once a subscription is active.
+- **lint · typecheck · test · build** all green; `/` remains static.
+
+### Notes
+
+- Downloads (Phase 5) land next per `docs/18-roadmap.md`. Webhook + Stripe flows require
+  `STRIPE_*` env + `stripe listen` (or a real endpoint) to exercise end-to-end.
+- Data pages use `force-dynamic` so the build needs no live DB; dev/E2E need the Compose stack
+  - `pnpm db:seed`. Custom MDX components (`<Callout>`, `<Tabs>`) and Typesense are the next
+    Phase-2 refinements. `experimental.typedRoutes` deferred until all routes exist.
+
+<!-- When a release is cut:
+## [0.1.0] - YYYY-MM-DD
+### Added / Changed / Fixed / Removed / Security
+-->

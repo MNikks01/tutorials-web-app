@@ -1,0 +1,56 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { adsDisabled } from '@docshub/shared'
+import { getDocCategories } from '@/lib/queries/docs'
+import { getCurrentPlan } from '@/lib/current-user'
+import { Breadcrumbs } from '@/components/breadcrumbs'
+import { AdSlot } from '@/components/ad-slot'
+
+export const dynamic = 'force-dynamic'
+
+export const metadata: Metadata = {
+  title: 'Documentation',
+  description: 'Browse technical documentation by category.',
+  alternates: { canonical: '/docs' },
+}
+
+export default async function DocsIndexPage() {
+  const [categories, plan] = await Promise.all([getDocCategories(), getCurrentPlan()])
+
+  return (
+    <div className="mx-auto max-w-5xl px-4 py-10">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Docs' }]} />
+      <h1 className="mt-4 text-3xl font-bold">Documentation</h1>
+      <p className="text-muted mt-2">Browse documentation by category.</p>
+
+      <AdSlot hidden={adsDisabled(plan)} />
+
+      {categories.length === 0 ? (
+        <p className="text-muted mt-10">No published documentation yet.</p>
+      ) : (
+        <div className="mt-10 space-y-10">
+          {categories.map((category) => (
+            <section key={category.id}>
+              <h2 className="mb-4 text-lg font-semibold">{category.name}</h2>
+              <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {category.docs.map((doc) => (
+                  <li key={doc.id}>
+                    <Link
+                      href={`/docs/${doc.slug}`}
+                      className="border-border hover:border-accent block h-full rounded-lg border p-4"
+                    >
+                      <p className="font-medium">{doc.title}</p>
+                      {doc.summary ? (
+                        <p className="text-muted mt-1 line-clamp-2 text-sm">{doc.summary}</p>
+                      ) : null}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
