@@ -43,16 +43,6 @@ jobs:
       - name: Build
         run: pnpm build
 
-  codeql:
-    name: CodeQL
-    runs-on: ubuntu-latest
-    permissions:
-      actions: read
-      contents: read
-      security-events: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: github/codeql-action/init@v3
-        with:
-          languages: javascript-typescript
-      - uses: github/codeql-action/analyze@v3
+  # CodeQL is enabled via GitHub's "Default setup" (Settings → Code security →
+  # CodeQL analysis → Default), which avoids the advanced/default-setup conflict
+  # that a hand-rolled workflow hits on a fresh repo.
