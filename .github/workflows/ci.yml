@@ -20,7 +20,7 @@ jobs:
       # (pnpm/action-setup@v6 errors if specified in both places).
       - uses: pnpm/action-setup@v6
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 20
           cache: pnpm
