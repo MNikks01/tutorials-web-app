@@ -28,12 +28,13 @@ async function main() {
         title: true,
         mdx: true,
         slug: true,
+        difficulty: true,
         doc: { select: { slug: true, title: true } },
       },
     }),
     prisma.guide.findMany({
       where: { status: 'PUBLISHED', deletedAt: null },
-      select: { id: true, title: true, mdx: true, slug: true },
+      select: { id: true, title: true, mdx: true, slug: true, difficulty: true },
     }),
     prisma.aiTool.findMany({
       where: { status: 'PUBLISHED' },
@@ -53,6 +54,7 @@ async function main() {
       body: p.mdx.slice(0, BODY_CAP),
       url: `/docs/${p.doc.slug}/${p.slug}`,
       category: p.doc.title,
+      difficulty: p.difficulty ? p.difficulty.toLowerCase() : undefined,
     })),
     ...guides.map((g) => ({
       id: `guide-${g.id}`,
@@ -60,6 +62,7 @@ async function main() {
       title: g.title,
       body: g.mdx.slice(0, BODY_CAP),
       url: `/guides/${g.slug}`,
+      difficulty: g.difficulty ? g.difficulty.toLowerCase() : undefined,
     })),
     ...tools.map((t) => ({
       id: `tool-${t.id}`,

@@ -122,6 +122,7 @@ async function importCollection(registry, collection) {
         mdx: mdx || `# ${d.title}\n\n_Content pending._`,
         toc: d.headings.map((text) => ({ text })),
         readingTime: d.readingTime,
+        difficulty: d.difficulty ? d.difficulty.toUpperCase() : null,
         status: d.isEmpty ? 'DRAFT' : 'PUBLISHED',
       },
     })

@@ -41,21 +41,22 @@ export async function searchContent(query: string, type?: SearchType): Promise<S
 
 export interface FacetedSearch {
   hits: SearchHit[]
-  facets: { type: FacetValue[]; category: FacetValue[] }
+  facets: { type: FacetValue[]; category: FacetValue[]; difficulty: FacetValue[] }
   enabled: boolean
 }
 
 /**
- * Faceted search (Typesense): hits + type/category facet counts, filterable. Falls back to the
- * Postgres hit list (no facets) when Typesense is unconfigured.
+ * Faceted search (Typesense): hits + type/category/difficulty facet counts, filterable. Falls
+ * back to the Postgres hit list (no facets) when Typesense is unconfigured.
  */
 export async function searchContentFaceted(
   query: string,
-  filters: { type?: string; category?: string } = {},
+  filters: { type?: string; category?: string; difficulty?: string } = {},
 ): Promise<FacetedSearch> {
   const q = query.trim()
   const enabled = isSearchEnabled()
-  if (!q) return { hits: [], facets: { type: [], category: [] }, enabled }
+  const emptyFacets = { type: [], category: [], difficulty: [] }
+  if (!q) return { hits: [], facets: emptyFacets, enabled }
 
   if (enabled) {
     const res = await searchIndexFaceted(q, filters)
@@ -70,7 +71,7 @@ export async function searchContentFaceted(
     }
   }
   const hits = await searchPostgres(q, filters.type as SearchType | undefined)
-  return { hits, facets: { type: [], category: [] }, enabled }
+  return { hits, facets: emptyFacets, enabled }
 }
 
 async function searchPostgres(q: string, type?: SearchType): Promise<SearchHit[]> {

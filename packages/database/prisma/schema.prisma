@@ -220,6 +220,7 @@ model Page {
   mdx         String
   toc         Json?
   readingTime Int           @default(1)
+  difficulty  Difficulty?
   status      ContentStatus @default(DRAFT)
   isPremium   Boolean       @default(false)
   seo         Json?

@@ -1,7 +1,8 @@
 import Typesense from 'typesense'
 import type { Client } from 'typesense'
 
-const COLLECTION = 'content'
+// v2 adds the `difficulty` facet; bumping the name recreates the collection with the new schema.
+const COLLECTION = 'content_v2'
 
 export type SearchDocType = 'page' | 'guide' | 'tool' | 'post'
 
@@ -12,6 +13,7 @@ export interface SearchDocument {
   body: string
   url: string
   category?: string
+  difficulty?: string
 }
 
 export interface SearchHit {
@@ -63,6 +65,7 @@ async function ensureCollection(c: Client): Promise<void> {
         { name: 'body', type: 'string' },
         { name: 'url', type: 'string', index: false, optional: true },
         { name: 'category', type: 'string', facet: true, optional: true },
+        { name: 'difficulty', type: 'string', facet: true, optional: true },
       ],
     })
   }
@@ -99,24 +102,25 @@ export interface FacetValue {
 }
 export interface FacetedResult {
   hits: SearchHit[]
-  facets: { type: FacetValue[]; category: FacetValue[] }
+  facets: { type: FacetValue[]; category: FacetValue[]; difficulty: FacetValue[] }
 }
 
 /**
- * Faceted query: returns hits plus type/category facet counts, with optional filters. Empty
- * (no facets) when Typesense is unconfigured — callers fall back to Postgres for hits.
+ * Faceted query: returns hits plus type/category/difficulty facet counts, with optional filters.
+ * Empty (no facets) when Typesense is unconfigured — callers fall back to Postgres for hits.
  */
 export async function searchIndexFaceted(
   query: string,
-  filters: { type?: string; category?: string } = {},
+  filters: { type?: string; category?: string; difficulty?: string } = {},
 ): Promise<FacetedResult> {
   const c = getClient()
-  const empty: FacetedResult = { hits: [], facets: { type: [], category: [] } }
+  const empty: FacetedResult = { hits: [], facets: { type: [], category: [], difficulty: [] } }
   if (!c || !query.trim()) return empty
 
   const filterClauses: string[] = []
   if (filters.type) filterClauses.push(`type:=${filters.type}`)
   if (filters.category) filterClauses.push(`category:=\`${filters.category}\``)
+  if (filters.difficulty) filterClauses.push(`difficulty:=${filters.difficulty}`)
 
   const res = await c
     .collections<SearchDocument>(COLLECTION)
@@ -124,7 +128,7 @@ export async function searchIndexFaceted(
     .search({
       q: query,
       query_by: 'title,body',
-      facet_by: 'type,category',
+      facet_by: 'type,category,difficulty',
       max_facet_values: 50,
       per_page: 20,
       ...(filterClauses.length ? { filter_by: filterClauses.join(' && ') } : {}),
@@ -133,7 +137,8 @@ export async function searchIndexFaceted(
   const facetOf = (name: string): FacetValue[] =>
     (res.facet_counts ?? [])
       .find((f) => f.field_name === name)
-      ?.counts.map((x) => ({ value: x.value, count: x.count })) ?? []
+      ?.counts.filter((x) => x.value !== '')
+      .map((x) => ({ value: x.value, count: x.count })) ?? []
 
   return {
     hits: (res.hits ?? []).map((h) => ({
@@ -141,7 +146,11 @@ export async function searchIndexFaceted(
       title: h.document.title,
       url: h.document.url,
     })),
-    facets: { type: facetOf('type'), category: facetOf('category') },
+    facets: {
+      type: facetOf('type'),
+      category: facetOf('category'),
+      difficulty: facetOf('difficulty'),
+    },
   }
 }
 
