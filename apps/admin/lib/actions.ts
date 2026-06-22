@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { prisma } from '@docshub/database'
 import { slugify, ROLES } from '@docshub/shared'
 import type { ContentStatus, Role } from '@docshub/shared'
+import { deleteFromIndex } from '@docshub/content'
 import { requireEditor, requireAdmin } from './auth-guard'
 import { reindexDoc, reindexPost, reindexTool, reindexAll } from './reindex'
 
@@ -39,6 +40,96 @@ export async function setDocStatus(id: string, status: ContentStatus) {
   await audit(user.id, `doc.${status.toLowerCase()}`, 'Doc', id)
   await reindexDoc(id, status === 'PUBLISHED')
   revalidatePath('/docs')
+}
+
+export async function updateDoc(id: string, formData: FormData) {
+  const user = await requireEditor()
+  const title = String(formData.get('title') ?? '').trim()
+  const categoryId = String(formData.get('categoryId') ?? '')
+  if (!title || !categoryId) return
+  await prisma.doc.update({
+    where: { id },
+    data: { title, categoryId, summary: String(formData.get('summary') ?? '') || null },
+  })
+  await audit(user.id, 'doc.update', 'Doc', id)
+  revalidatePath(`/docs/${id}`)
+  revalidatePath('/docs')
+}
+
+/** Soft-delete: archive + hide from the site, and drop the doc's pages from search. */
+export async function deleteDoc(id: string) {
+  const user = await requireEditor()
+  await prisma.doc.update({ where: { id }, data: { deletedAt: new Date(), status: 'ARCHIVED' } })
+  await reindexDoc(id, false)
+  await audit(user.id, 'doc.delete', 'Doc', id)
+  revalidatePath('/docs')
+}
+
+// ── Categories ──────────────────────────────────────────
+export async function createCategory(formData: FormData) {
+  const user = await requireEditor()
+  const name = String(formData.get('name') ?? '').trim()
+  if (!name) return
+  const category = await prisma.category.upsert({
+    where: { slug: slugify(name) },
+    update: { name },
+    create: {
+      name,
+      slug: slugify(name),
+      description: String(formData.get('description') ?? '') || null,
+    },
+  })
+  await audit(user.id, 'category.create', 'Category', category.id)
+  revalidatePath('/docs')
+}
+
+// ── Pages ───────────────────────────────────────────────
+export async function createPage(docId: string, formData: FormData) {
+  const user = await requireEditor()
+  const title = String(formData.get('title') ?? '').trim()
+  if (!title) return
+  const max = await prisma.page.aggregate({ where: { docId }, _max: { order: true } })
+  const page = await prisma.page.create({
+    data: {
+      docId,
+      title,
+      slug: slugify(title),
+      order: (max._max.order ?? 0) + 1,
+      mdx: String(formData.get('mdx') ?? '') || `# ${title}\n`,
+    },
+  })
+  await audit(user.id, 'page.create', 'Page', page.id)
+  revalidatePath(`/docs/${docId}`)
+}
+
+export async function updatePage(id: string, docId: string, formData: FormData) {
+  const user = await requireEditor()
+  const title = String(formData.get('title') ?? '').trim()
+  if (!title) return
+  await prisma.page.update({
+    where: { id },
+    data: { title, mdx: String(formData.get('mdx') ?? '') },
+  })
+  await audit(user.id, 'page.update', 'Page', id)
+  await reindexDoc(docId, true)
+  revalidatePath(`/docs/${docId}`)
+}
+
+export async function setPageStatus(id: string, docId: string, status: ContentStatus) {
+  const user = await requireEditor()
+  await prisma.page.update({ where: { id }, data: { status } })
+  await audit(user.id, `page.${status.toLowerCase()}`, 'Page', id)
+  if (status === 'PUBLISHED') await reindexDoc(docId, true)
+  else await deleteFromIndex(id)
+  revalidatePath(`/docs/${docId}`)
+}
+
+export async function deletePage(id: string, docId: string) {
+  const user = await requireEditor()
+  await prisma.page.update({ where: { id }, data: { deletedAt: new Date(), status: 'ARCHIVED' } })
+  await deleteFromIndex(id)
+  await audit(user.id, 'page.delete', 'Page', id)
+  revalidatePath(`/docs/${docId}`)
 }
 
 // ── Posts ───────────────────────────────────────────────
