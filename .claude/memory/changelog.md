@@ -5,6 +5,21 @@ Semantic Versioning once releases begin.
 
 ## [Unreleased]
 
+### Learning, search & content depth (2026-06-22)
+
+- **Enrollment + certificates:** new `Enrollment` and `Certificate` models (migration
+  `enrollment_certificate`). Explicit Enroll button on the course landing; a certificate is
+  auto-issued when the last lesson is completed; public verifiable certificate page at
+  `/certificates/[serial]`; enrolled/cert state on the landing + `/courses` cards.
+- **Faceted search:** Typesense query now returns facet counts + filters (`searchIndexFaceted`);
+  the `/search` page has a Type/Category facet sidebar with counts (query-param filtering).
+  Difficulty faceting deferred (not stored per-page in the DB).
+- **Admin Markdown upload:** `uploadPageMarkdown(docId)` creates a page from an uploaded `.md`
+  file (title from first H1); file-input on the admin doc-detail page (EDITOR-gated, audited).
+- **PDF→Markdown:** `scripts/content/pdf-to-markdown.mjs` (pdf-parse) converts the 2 PDF-native
+  reports (Data Science, AI Tools & Agents) into `content/converted/*.md` + single-page Docs, so
+  they're readable/searchable under `/docs` while the PDF stays downloadable. `pnpm content:pdf-to-md`
+
 ### Content UX + admin CRUD (2026-06-22)
 
 - **`/downloads` page:** lists all 23 course PDFs grouped by collection (incl. the 2 PDF-only

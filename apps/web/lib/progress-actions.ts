@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache'
 import { prisma } from '@docshub/database'
 import { auth } from '@/auth'
+import { issueCertificateIfComplete } from '@/lib/enrollment-actions'
 
 export interface ProgressResult {
   ok: boolean
@@ -41,6 +42,10 @@ export async function togglePageComplete(pageId: string): Promise<ProgressResult
       create: { userId, pageId, percent: 100 },
     })
     completed = true
+    // Completing the last lesson auto-issues a certificate.
+    const docId = (await prisma.page.findUnique({ where: { id: pageId }, select: { docId: true } }))
+      ?.docId
+    if (docId) await issueCertificateIfComplete(userId, docId)
   }
 
   revalidatePath('/courses')

@@ -1,5 +1,11 @@
 import { prisma } from '@docshub/database'
-import { isSearchEnabled, searchIndex, type SearchDocType } from '@docshub/content'
+import {
+  isSearchEnabled,
+  searchIndex,
+  searchIndexFaceted,
+  type SearchDocType,
+  type FacetValue,
+} from '@docshub/content'
 
 export interface SearchHit {
   type: 'doc' | 'page' | 'guide' | 'tool'
@@ -31,6 +37,40 @@ export async function searchContent(query: string, type?: SearchType): Promise<S
   }
 
   return searchPostgres(q, type)
+}
+
+export interface FacetedSearch {
+  hits: SearchHit[]
+  facets: { type: FacetValue[]; category: FacetValue[] }
+  enabled: boolean
+}
+
+/**
+ * Faceted search (Typesense): hits + type/category facet counts, filterable. Falls back to the
+ * Postgres hit list (no facets) when Typesense is unconfigured.
+ */
+export async function searchContentFaceted(
+  query: string,
+  filters: { type?: string; category?: string } = {},
+): Promise<FacetedSearch> {
+  const q = query.trim()
+  const enabled = isSearchEnabled()
+  if (!q) return { hits: [], facets: { type: [], category: [] }, enabled }
+
+  if (enabled) {
+    const res = await searchIndexFaceted(q, filters)
+    return {
+      hits: res.hits.map((h) => ({
+        type: h.type as SearchHit['type'],
+        title: h.title,
+        url: h.url,
+      })),
+      facets: res.facets,
+      enabled,
+    }
+  }
+  const hits = await searchPostgres(q, filters.type as SearchType | undefined)
+  return { hits, facets: { type: [], category: [] }, enabled }
 }
 
 async function searchPostgres(q: string, type?: SearchType): Promise<SearchHit[]> {

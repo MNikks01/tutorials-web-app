@@ -24,6 +24,7 @@
     "content:import": "pnpm --filter @docshub/database exec dotenv -e ../../.env -- tsx ../../scripts/content/import-to-db.mjs",
     "content:search-index": "pnpm --filter @docshub/database exec dotenv -e ../../.env -- tsx ../../scripts/content/index-search.mjs",
     "content:upload-pdfs": "pnpm --filter @docshub/database exec dotenv -e ../../.env -- tsx ../../scripts/content/upload-pdfs.mjs",
+    "content:pdf-to-md": "pnpm --filter @docshub/database exec dotenv -e ../../.env -- tsx ../../scripts/content/pdf-to-markdown.mjs",
     "prepare": "husky",
     "clean": "turbo run clean && rm -rf node_modules"
   },
@@ -38,6 +39,7 @@
   "devDependencies": {
     "husky": "^9.1.6",
     "lint-staged": "^15.2.10",
+    "pdf-parse": "^2.4.5",
     "prettier": "^3.3.3",
     "prettier-plugin-tailwindcss": "^0.6.8",
     "turbo": "^2.1.3",

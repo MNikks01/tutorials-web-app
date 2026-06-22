@@ -9,6 +9,7 @@ import {
   updatePage,
   setPageStatus,
   deletePage,
+  uploadPageMarkdown,
 } from '@/lib/actions'
 
 export const dynamic = 'force-dynamic'
@@ -123,6 +124,26 @@ export default async function DocDetailAdmin({ params }: { params: Promise<{ id:
           </li>
         ))}
       </ul>
+
+      {/* Upload a Markdown file as a page */}
+      <form
+        action={uploadPageMarkdown.bind(null, doc.id)}
+        className="border-border mt-6 flex flex-wrap items-center gap-3 rounded-lg border p-4"
+      >
+        <input
+          type="file"
+          name="file"
+          accept=".md,.mdx,text/markdown"
+          required
+          className="text-sm"
+        />
+        <button
+          type="submit"
+          className="border-border hover:border-accent rounded-md border px-4 py-2 text-sm"
+        >
+          Upload Markdown
+        </button>
+      </form>
 
       {/* New page */}
       <form

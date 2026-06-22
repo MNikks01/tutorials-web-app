@@ -132,6 +132,27 @@ export async function deletePage(id: string, docId: string) {
   revalidatePath(`/docs/${docId}`)
 }
 
+/** Create a draft page from an uploaded Markdown file (title = first H1, else filename). */
+export async function uploadPageMarkdown(docId: string, formData: FormData) {
+  const user = await requireEditor()
+  const file = formData.get('file')
+  if (!(file instanceof File) || file.size === 0) return
+  const text = await file.text()
+  const title = (text.match(/^#\s+(.+)$/m)?.[1] ?? file.name.replace(/\.mdx?$/i, '')).trim()
+  const max = await prisma.page.aggregate({ where: { docId }, _max: { order: true } })
+  const page = await prisma.page.create({
+    data: {
+      docId,
+      title,
+      slug: slugify(title) || `page-${Date.now()}`,
+      order: (max._max.order ?? 0) + 1,
+      mdx: text,
+    },
+  })
+  await audit(user.id, 'page.upload', 'Page', page.id)
+  revalidatePath(`/docs/${docId}`)
+}
+
 // ── Posts ───────────────────────────────────────────────
 export async function createPost(formData: FormData) {
   const user = await requireEditor()
