@@ -1,0 +1,16 @@
+graph TD
+    A{Code or visual?} -->|Visual / low-code| V{Goal?}
+    A -->|Code| C{Language?}
+    V -->|Full LLM app platform| Dify
+    V -->|RAG over private docs| AnythingLLM
+    V -->|Agents inside automations| n8n
+    V -->|Flexible visual flows| Flowise
+    C -->|TypeScript| TS{Need?}
+    C -->|Python| P{Need?}
+    TS -->|Full framework| Mastra
+    TS -->|OpenAI-centric| OAISDK[OpenAI Agents SDK]
+    P -->|Max control / stateful| LangGraph
+    P -->|Role-based team| CrewAI
+    P -->|Type-safe & simple| PydanticAI
+    P -->|RAG-first| LlamaIndex
+    P -->|Enterprise/.NET| SK[Semantic Kernel]

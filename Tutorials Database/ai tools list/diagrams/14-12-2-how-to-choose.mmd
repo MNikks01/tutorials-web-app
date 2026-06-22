@@ -1,0 +1,12 @@
+graph TD
+    A{Need?} --> B[Best frontier model, simplest] --> Direct[Direct: OpenAI / Anthropic / Google]
+    A --> C[Already on a cloud] --> D{Which?}
+    D -->|AWS| Bedrock
+    D -->|Azure| Azure[Azure AI Foundry]
+    D -->|GCP| Vertex
+    A --> E[Open models, cheap/flexible] --> F{Priority}
+    F -->|Variety + fine-tune| Together
+    F -->|Production speed| Fireworks
+    F -->|Lowest latency| Groq
+    F -->|Max tokens/sec| Cerebras
+    A --> G[Any image/video/audio model via API] --> Replicate

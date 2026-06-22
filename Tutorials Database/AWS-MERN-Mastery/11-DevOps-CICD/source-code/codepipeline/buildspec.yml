@@ -1,0 +1,62 @@
+# buildspec.yml — AWS CodeBuild build specification
+# Used by CodePipeline to build and push Docker image
+
+version: 0.2
+
+env:
+  variables:
+    AWS_DEFAULT_REGION: us-east-1
+  parameter-store:
+    # These are fetched from SSM Parameter Store at build time
+    ECR_REPO_URI: /myapp/ecr/repository_uri
+  secrets-manager:
+    # Sensitive values from Secrets Manager
+    NPM_TOKEN: myapp/npm_token:token
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 20
+    commands:
+      - echo "Installing dependencies..."
+      - npm ci
+
+  pre_build:
+    commands:
+      - echo "Running tests..."
+      - npm test
+      - echo "Logging in to Amazon ECR..."
+      - aws ecr get-login-password --region $AWS_DEFAULT_REGION |
+          docker login --username AWS --password-stdin $ECR_REPO_URI
+      - IMAGE_TAG=$(echo $CODEBUILD_RESOLVED_SOURCE_VERSION | cut -c1-7)
+      - echo "Building image with tag $IMAGE_TAG"
+
+  build:
+    commands:
+      - echo "Building Docker image..."
+      - docker build -t $ECR_REPO_URI:$IMAGE_TAG .
+      - docker tag $ECR_REPO_URI:$IMAGE_TAG $ECR_REPO_URI:latest
+
+  post_build:
+    commands:
+      - echo "Pushing image to ECR..."
+      - docker push $ECR_REPO_URI:$IMAGE_TAG
+      - docker push $ECR_REPO_URI:latest
+      - echo "Writing image definitions file..."
+      # This file tells CodePipeline which image to deploy to ECS
+      - printf '[{"name":"mern-api","imageUri":"%s"}]' $ECR_REPO_URI:$IMAGE_TAG > imagedefinitions.json
+      - cat imagedefinitions.json
+
+artifacts:
+  files:
+    - imagedefinitions.json  # Passed to ECS deploy action
+
+cache:
+  paths:
+    - '/root/.npm/**/*'  # Cache npm packages between builds
+
+reports:
+  test-reports:
+    files:
+      - 'coverage/junit.xml'
+    file-format: JUNITXML

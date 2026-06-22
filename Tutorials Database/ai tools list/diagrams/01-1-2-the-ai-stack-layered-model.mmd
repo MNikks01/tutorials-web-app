@@ -1,0 +1,29 @@
+graph TD
+    subgraph L5["🟦 Layer 5 — End-User Applications"]
+        A1[ChatGPT / Claude / Gemini apps]
+        A2[Cursor / Copilot]
+        A3[Perplexity / NotebookLM]
+        A4[Midjourney / Runway / ElevenLabs]
+    end
+    subgraph L4["🟩 Layer 4 — Agent & Orchestration Frameworks"]
+        B1[LangGraph / CrewAI / AutoGen]
+        B2[OpenAI Agents SDK / PydanticAI]
+        B3[n8n / Zapier / Make]
+    end
+    subgraph L3["🟨 Layer 3 — Developer Middleware"]
+        C1[LlamaIndex / LangChain]
+        C2[Vector DBs: Pinecone / Weaviate / pgvector]
+        C3[Observability: LangSmith / Langfuse]
+        C4[Eval & Guardrails]
+    end
+    subgraph L2["🟧 Layer 2 — Model APIs & Inference"]
+        D1[OpenAI / Anthropic / Google APIs]
+        D2[Bedrock / Vertex / Azure AI]
+        D3[Groq / Fireworks / Together / Replicate]
+    end
+    subgraph L1["🟥 Layer 1 — Foundation Models & Compute"]
+        E1[GPT / Claude / Gemini / Grok / Llama / DeepSeek]
+        E2[GPUs/TPUs: NVIDIA / Google TPU / Cerebras]
+    end
+
+    L5 --> L4 --> L3 --> L2 --> L1

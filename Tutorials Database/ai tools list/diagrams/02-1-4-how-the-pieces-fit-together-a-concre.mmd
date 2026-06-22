@@ -1,0 +1,10 @@
+graph LR
+    U[User] --> FE[Next.js Frontend]
+    FE --> API[Backend API / Node.js]
+    API --> ORCH[Agent Orchestrator<br/>LangGraph]
+    ORCH --> LLM[Model API<br/>Claude/GPT via Bedrock]
+    ORCH --> RAG[(Vector DB<br/>pgvector/Pinecone)]
+    ORCH --> TOOLS[External Tools<br/>Search, Code, DB]
+    ORCH --> OBS[Observability<br/>Langfuse]
+    API --> AUTO[Automation<br/>n8n webhooks]
+    RAG --> EMB[Embeddings API]
