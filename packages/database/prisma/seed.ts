@@ -156,6 +156,23 @@ async function main() {
     create: { postId: post.id, tagId: mcpTag.id },
   })
 
+  // Guides
+  await prisma.guide.upsert({
+    where: { slug: 'install-docker' },
+    update: {},
+    create: {
+      title: 'Install Docker',
+      slug: 'install-docker',
+      summary: 'Get Docker running on macOS, Linux, or Windows in a few minutes.',
+      difficulty: 'BEGINNER',
+      categoryId: containers.id,
+      mdx: '# Install Docker\n\nA quick, task-oriented walkthrough for getting Docker installed.\n\n## macOS\n\nInstall Docker Desktop:\n\n```bash\nbrew install --cask docker\n```\n\n## Linux\n\n```bash\ncurl -fsSL https://get.docker.com | sh\n```\n\n## Verify\n\n```bash\ndocker run hello-world\n```\n',
+      status: 'PUBLISHED',
+      authorId: admin.id,
+      publishedAt: new Date(),
+    },
+  })
+
   console.warn('✅ Seed complete.')
 }
 
