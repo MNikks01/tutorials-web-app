@@ -22,6 +22,7 @@
     "db:studio": "pnpm --filter @docshub/database studio",
     "content:ingest": "node scripts/content/ingest.mjs && node scripts/content/ai-discoverability.mjs",
     "content:import": "pnpm --filter @docshub/database exec dotenv -e ../../.env -- tsx ../../scripts/content/import-to-db.mjs",
+    "content:search-index": "pnpm --filter @docshub/database exec dotenv -e ../../.env -- tsx ../../scripts/content/index-search.mjs",
     "prepare": "husky",
     "clean": "turbo run clean && rm -rf node_modules"
   },
