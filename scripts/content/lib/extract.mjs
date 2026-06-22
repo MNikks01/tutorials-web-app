@@ -210,3 +210,23 @@ export function deriveTags(relPath, headings, max = 8) {
     .slice(0, max)
     .map(([t]) => t)
 }
+
+// ── Importer helpers (Doc/Chapter/Page mapping) ─────────
+
+/** Chapter ordering: numbered modules first (by number), then named folders last. */
+export function chapterOrder(folder) {
+  const m = String(folder).match(/(\d{1,3})/)
+  return m ? Number(m[1]) : 900
+}
+
+/** Flatten a registry slug into a single URL segment unique within its Doc. */
+export function pageSlugWithin(collection, registrySlug) {
+  const prefix = `${collection}/`
+  const sub = registrySlug.startsWith(prefix)
+    ? registrySlug.slice(prefix.length)
+    : registrySlug === collection
+      ? ''
+      : registrySlug
+  const flat = slugify(sub.replace(/\//g, '-'))
+  return flat || 'index'
+}

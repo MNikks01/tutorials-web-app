@@ -5,6 +5,22 @@ Semantic Versioning once releases begin.
 
 ## [Unreleased]
 
+## [0.2.0] — 2026-06-22
+
+**The content platform.** The `Tutorials Database/` dataset (1,144 markdown + 23 PDFs) is
+ingested → a derived index → Postgres as 13 courses (239 chapters / 1,144 pages), live under
+`/docs`, with Typesense search + facets (type/category/difficulty), course progress, enrollment
+and completion certificates, gated PDF downloads, a `/downloads` page, course-overview landings,
+full admin content CRUD + Markdown upload, and PDF→Markdown conversion of the native reports.
+The source dataset is committed read-only; the deploy workflow now runs migrations.
+
+### Tests & CI
+
+- Unit tests for the content-ingestion helpers — 11 tests in `@docshub/content` covering
+  slugify, type/difficulty detection, tag derivation, and chapter/page slug mapping (importer
+  helpers consolidated into `scripts/content/lib/extract.mjs`).
+- Bumped `aquasecurity/trivy-action` 0.24.0 → 0.28.0 in the deploy workflow.
+
 ### Difficulty facet & deploy migrations (2026-06-22)
 
 - **Difficulty facet:** `Page.difficulty` (migration `page_difficulty`) populated by the importer
