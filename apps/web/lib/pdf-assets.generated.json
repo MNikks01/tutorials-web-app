@@ -1,0 +1,235 @@
+{
+  "count": 23,
+  "assets": [
+    {
+      "id": "pdf-ai-tools-and-agents-list-ai-tools-and-agents-database-2026-pdf",
+      "title": "AI Tools And Agents Database 2026",
+      "filename": "AI_Tools_and_Agents_Database_2026.pdf",
+      "collection": "AI Tools and Agents List",
+      "collectionName": "AI Tools & Agents",
+      "docSlug": "ai-tools-agents",
+      "s3Key": "downloads/pdf/ai-tools-agents/ai-tools-and-agents-database-2026.pdf",
+      "bytes": 1209825
+    },
+    {
+      "id": "pdf-data-science-mtech-projects-data-science-mtech-final-project-research-report-pdf",
+      "title": "Data Science MTech Final Project Research Report",
+      "filename": "Data_Science_MTech_Final_Project_Research_Report.pdf",
+      "collection": "Data Science MTech Projects",
+      "collectionName": "Data Science Projects",
+      "docSlug": "data-science-projects",
+      "s3Key": "downloads/pdf/data-science-projects/data-science-mtech-final-project-research-report.pdf",
+      "bytes": 191282
+    },
+    {
+      "id": "pdf-llms-and-models-frontier-llm-curriculum-pdf-00-overview-pdf",
+      "title": "00 Overview",
+      "filename": "00-overview.pdf",
+      "collection": "LLMs-and-Models-frontier-llm-curriculum",
+      "collectionName": "Frontier LLM Curriculum",
+      "docSlug": "frontier-llm-curriculum",
+      "s3Key": "downloads/pdf/frontier-llm-curriculum/00-overview.pdf",
+      "bytes": 90117
+    },
+    {
+      "id": "pdf-llms-and-models-frontier-llm-curriculum-pdf-part-01-big-picture-pdf",
+      "title": "Part 01 Big Picture",
+      "filename": "part-01-big-picture.pdf",
+      "collection": "LLMs-and-Models-frontier-llm-curriculum",
+      "collectionName": "Frontier LLM Curriculum",
+      "docSlug": "frontier-llm-curriculum",
+      "s3Key": "downloads/pdf/frontier-llm-curriculum/part-01-big-picture.pdf",
+      "bytes": 135178
+    },
+    {
+      "id": "pdf-llms-and-models-frontier-llm-curriculum-pdf-part-02-foundations-pdf",
+      "title": "Part 02 Foundations",
+      "filename": "part-02-foundations.pdf",
+      "collection": "LLMs-and-Models-frontier-llm-curriculum",
+      "collectionName": "Frontier LLM Curriculum",
+      "docSlug": "frontier-llm-curriculum",
+      "s3Key": "downloads/pdf/frontier-llm-curriculum/part-02-foundations.pdf",
+      "bytes": 134470
+    },
+    {
+      "id": "pdf-llms-and-models-frontier-llm-curriculum-pdf-part-03-machine-learning-pdf",
+      "title": "Part 03 Machine Learning",
+      "filename": "part-03-machine-learning.pdf",
+      "collection": "LLMs-and-Models-frontier-llm-curriculum",
+      "collectionName": "Frontier LLM Curriculum",
+      "docSlug": "frontier-llm-curriculum",
+      "s3Key": "downloads/pdf/frontier-llm-curriculum/part-03-machine-learning.pdf",
+      "bytes": 141729
+    },
+    {
+      "id": "pdf-llms-and-models-frontier-llm-curriculum-pdf-part-04-deep-learning-pdf",
+      "title": "Part 04 Deep Learning",
+      "filename": "part-04-deep-learning.pdf",
+      "collection": "LLMs-and-Models-frontier-llm-curriculum",
+      "collectionName": "Frontier LLM Curriculum",
+      "docSlug": "frontier-llm-curriculum",
+      "s3Key": "downloads/pdf/frontier-llm-curriculum/part-04-deep-learning.pdf",
+      "bytes": 125950
+    },
+    {
+      "id": "pdf-llms-and-models-frontier-llm-curriculum-pdf-part-05-transformers-pdf",
+      "title": "Part 05 Transformers",
+      "filename": "part-05-transformers.pdf",
+      "collection": "LLMs-and-Models-frontier-llm-curriculum",
+      "collectionName": "Frontier LLM Curriculum",
+      "docSlug": "frontier-llm-curriculum",
+      "s3Key": "downloads/pdf/frontier-llm-curriculum/part-05-transformers.pdf",
+      "bytes": 186867
+    },
+    {
+      "id": "pdf-llms-and-models-frontier-llm-curriculum-pdf-part-06-build-gpt-pdf",
+      "title": "Part 06 Build Gpt",
+      "filename": "part-06-build-gpt.pdf",
+      "collection": "LLMs-and-Models-frontier-llm-curriculum",
+      "collectionName": "Frontier LLM Curriculum",
+      "docSlug": "frontier-llm-curriculum",
+      "s3Key": "downloads/pdf/frontier-llm-curriculum/part-06-build-gpt.pdf",
+      "bytes": 125257
+    },
+    {
+      "id": "pdf-llms-and-models-frontier-llm-curriculum-pdf-part-07-tokenization-pdf",
+      "title": "Part 07 Tokenization",
+      "filename": "part-07-tokenization.pdf",
+      "collection": "LLMs-and-Models-frontier-llm-curriculum",
+      "collectionName": "Frontier LLM Curriculum",
+      "docSlug": "frontier-llm-curriculum",
+      "s3Key": "downloads/pdf/frontier-llm-curriculum/part-07-tokenization.pdf",
+      "bytes": 131210
+    },
+    {
+      "id": "pdf-llms-and-models-frontier-llm-curriculum-pdf-part-08-training-pipeline-pdf",
+      "title": "Part 08 Training Pipeline",
+      "filename": "part-08-training-pipeline.pdf",
+      "collection": "LLMs-and-Models-frontier-llm-curriculum",
+      "collectionName": "Frontier LLM Curriculum",
+      "docSlug": "frontier-llm-curriculum",
+      "s3Key": "downloads/pdf/frontier-llm-curriculum/part-08-training-pipeline.pdf",
+      "bytes": 145105
+    },
+    {
+      "id": "pdf-llms-and-models-frontier-llm-curriculum-pdf-part-09-scaling-laws-pdf",
+      "title": "Part 09 Scaling Laws",
+      "filename": "part-09-scaling-laws.pdf",
+      "collection": "LLMs-and-Models-frontier-llm-curriculum",
+      "collectionName": "Frontier LLM Curriculum",
+      "docSlug": "frontier-llm-curriculum",
+      "s3Key": "downloads/pdf/frontier-llm-curriculum/part-09-scaling-laws.pdf",
+      "bytes": 111177
+    },
+    {
+      "id": "pdf-llms-and-models-frontier-llm-curriculum-pdf-part-10-alignment-pdf",
+      "title": "Part 10 Alignment",
+      "filename": "part-10-alignment.pdf",
+      "collection": "LLMs-and-Models-frontier-llm-curriculum",
+      "collectionName": "Frontier LLM Curriculum",
+      "docSlug": "frontier-llm-curriculum",
+      "s3Key": "downloads/pdf/frontier-llm-curriculum/part-10-alignment.pdf",
+      "bytes": 147889
+    },
+    {
+      "id": "pdf-llms-and-models-frontier-llm-curriculum-pdf-part-11-reasoning-pdf",
+      "title": "Part 11 Reasoning",
+      "filename": "part-11-reasoning.pdf",
+      "collection": "LLMs-and-Models-frontier-llm-curriculum",
+      "collectionName": "Frontier LLM Curriculum",
+      "docSlug": "frontier-llm-curriculum",
+      "s3Key": "downloads/pdf/frontier-llm-curriculum/part-11-reasoning.pdf",
+      "bytes": 157223
+    },
+    {
+      "id": "pdf-llms-and-models-frontier-llm-curriculum-pdf-part-12-memory-pdf",
+      "title": "Part 12 Memory",
+      "filename": "part-12-memory.pdf",
+      "collection": "LLMs-and-Models-frontier-llm-curriculum",
+      "collectionName": "Frontier LLM Curriculum",
+      "docSlug": "frontier-llm-curriculum",
+      "s3Key": "downloads/pdf/frontier-llm-curriculum/part-12-memory.pdf",
+      "bytes": 142722
+    },
+    {
+      "id": "pdf-llms-and-models-frontier-llm-curriculum-pdf-part-13-agents-pdf",
+      "title": "Part 13 Agents",
+      "filename": "part-13-agents.pdf",
+      "collection": "LLMs-and-Models-frontier-llm-curriculum",
+      "collectionName": "Frontier LLM Curriculum",
+      "docSlug": "frontier-llm-curriculum",
+      "s3Key": "downloads/pdf/frontier-llm-curriculum/part-13-agents.pdf",
+      "bytes": 129856
+    },
+    {
+      "id": "pdf-llms-and-models-frontier-llm-curriculum-pdf-part-14-multimodal-pdf",
+      "title": "Part 14 Multimodal",
+      "filename": "part-14-multimodal.pdf",
+      "collection": "LLMs-and-Models-frontier-llm-curriculum",
+      "collectionName": "Frontier LLM Curriculum",
+      "docSlug": "frontier-llm-curriculum",
+      "s3Key": "downloads/pdf/frontier-llm-curriculum/part-14-multimodal.pdf",
+      "bytes": 165603
+    },
+    {
+      "id": "pdf-llms-and-models-frontier-llm-curriculum-pdf-part-15-inference-pdf",
+      "title": "Part 15 Inference",
+      "filename": "part-15-inference.pdf",
+      "collection": "LLMs-and-Models-frontier-llm-curriculum",
+      "collectionName": "Frontier LLM Curriculum",
+      "docSlug": "frontier-llm-curriculum",
+      "s3Key": "downloads/pdf/frontier-llm-curriculum/part-15-inference.pdf",
+      "bytes": 145344
+    },
+    {
+      "id": "pdf-llms-and-models-frontier-llm-curriculum-pdf-part-16-distributed-training-pdf",
+      "title": "Part 16 Distributed Training",
+      "filename": "part-16-distributed-training.pdf",
+      "collection": "LLMs-and-Models-frontier-llm-curriculum",
+      "collectionName": "Frontier LLM Curriculum",
+      "docSlug": "frontier-llm-curriculum",
+      "s3Key": "downloads/pdf/frontier-llm-curriculum/part-16-distributed-training.pdf",
+      "bytes": 146360
+    },
+    {
+      "id": "pdf-llms-and-models-frontier-llm-curriculum-pdf-part-17-frontier-research-pdf",
+      "title": "Part 17 Frontier Research",
+      "filename": "part-17-frontier-research.pdf",
+      "collection": "LLMs-and-Models-frontier-llm-curriculum",
+      "collectionName": "Frontier LLM Curriculum",
+      "docSlug": "frontier-llm-curriculum",
+      "s3Key": "downloads/pdf/frontier-llm-curriculum/part-17-frontier-research.pdf",
+      "bytes": 109916
+    },
+    {
+      "id": "pdf-llms-and-models-frontier-llm-curriculum-pdf-part-18-capstones-pdf",
+      "title": "Part 18 Capstones",
+      "filename": "part-18-capstones.pdf",
+      "collection": "LLMs-and-Models-frontier-llm-curriculum",
+      "collectionName": "Frontier LLM Curriculum",
+      "docSlug": "frontier-llm-curriculum",
+      "s3Key": "downloads/pdf/frontier-llm-curriculum/part-18-capstones.pdf",
+      "bytes": 128205
+    },
+    {
+      "id": "pdf-llms-and-models-frontier-llm-curriculum-pdf-part-19-open-source-ecosystem-pdf",
+      "title": "Part 19 Open Source Ecosystem",
+      "filename": "part-19-open-source-ecosystem.pdf",
+      "collection": "LLMs-and-Models-frontier-llm-curriculum",
+      "collectionName": "Frontier LLM Curriculum",
+      "docSlug": "frontier-llm-curriculum",
+      "s3Key": "downloads/pdf/frontier-llm-curriculum/part-19-open-source-ecosystem.pdf",
+      "bytes": 105261
+    },
+    {
+      "id": "pdf-llms-and-models-frontier-llm-curriculum-pdf-part-20-roadmap-pdf",
+      "title": "Part 20 Roadmap",
+      "filename": "part-20-roadmap.pdf",
+      "collection": "LLMs-and-Models-frontier-llm-curriculum",
+      "collectionName": "Frontier LLM Curriculum",
+      "docSlug": "frontier-llm-curriculum",
+      "s3Key": "downloads/pdf/frontier-llm-curriculum/part-20-roadmap.pdf",
+      "bytes": 91504
+    }
+  ]
+}

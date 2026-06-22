@@ -1,4 +1,10 @@
-import { S3Client, PutObjectCommand, GetObjectCommand } from '@aws-sdk/client-s3'
+import {
+  S3Client,
+  PutObjectCommand,
+  GetObjectCommand,
+  HeadBucketCommand,
+  CreateBucketCommand,
+} from '@aws-sdk/client-s3'
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
 
 let client: S3Client | null = null
@@ -23,6 +29,16 @@ function bucket(): string {
   const b = process.env.S3_BUCKET
   if (!b) throw new Error('S3_BUCKET is not configured')
   return b
+}
+
+/** Create the configured bucket if it doesn't exist (idempotent; used by upload scripts). */
+export async function ensureBucket(): Promise<void> {
+  const b = bucket()
+  try {
+    await getClient().send(new HeadBucketCommand({ Bucket: b }))
+  } catch {
+    await getClient().send(new CreateBucketCommand({ Bucket: b }))
+  }
 }
 
 export async function uploadObject(

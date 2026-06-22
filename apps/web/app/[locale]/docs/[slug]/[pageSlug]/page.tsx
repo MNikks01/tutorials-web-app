@@ -15,6 +15,7 @@ import { ReadingProgress } from '@/components/reading-progress'
 import { Paywall } from '@/components/paywall'
 import { DownloadControls } from '@/components/download-controls'
 import { MarkComplete } from '@/components/mark-complete'
+import { PdfDownloads } from '@/components/pdf-downloads'
 
 export const dynamic = 'force-dynamic'
 
@@ -99,6 +100,9 @@ export default async function DocPage({ params }: { params: Params }) {
               <span className="text-muted text-sm">Track your progress across this course.</span>
             </div>
           ) : null}
+
+          {/* Course PDF downloads (only renders when this course has any) */}
+          <PdfDownloads docSlug={slug} />
 
           {/* Prev / next */}
           <nav
