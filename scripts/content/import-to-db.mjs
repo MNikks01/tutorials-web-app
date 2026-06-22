@@ -20,7 +20,7 @@ import { promises as fs } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { prisma } from '../../packages/database/src/index.ts'
-import { humanize, slugify } from './lib/extract.mjs'
+import { humanize, slugify, chapterOrder, pageSlugWithin } from './lib/extract.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..', '..')
@@ -31,19 +31,6 @@ const targets = args.filter((a) => !a.startsWith('--'))
 if (!ALL && targets.length === 0) {
   console.error('Usage: import-to-db.mjs <collection-folder> [more...] | --all')
   process.exit(1)
-}
-
-/** Chapter ordering: numbered modules first (by number), then named folders alphabetically. */
-function chapterOrder(folder) {
-  const m = folder.match(/(\d{1,3})/)
-  return m ? Number(m[1]) : 900
-}
-
-/** Flatten a registry slug into a single URL segment unique within its Doc. */
-function pageSlugWithin(collection, registrySlug) {
-  const sub = registrySlug.replace(new RegExp(`^${collection}/?`), '')
-  const flat = slugify(sub.replace(/\//g, '-'))
-  return flat || 'index'
 }
 
 async function importCollection(registry, collection) {
