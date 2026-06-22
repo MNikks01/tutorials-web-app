@@ -5,6 +5,37 @@ Semantic Versioning once releases begin.
 
 ## [Unreleased]
 
+### Content platform (2026-06-22)
+
+- **Course progress, search indexing, PDF downloads** (PR #28):
+  - **Search:** `scripts/content/index-search.mjs` pushes published Pages/Guides/Tools/Posts into
+    Typesense (`pnpm content:search-index`) — site search now returns the imported corpus (the
+    index was enabled but empty).
+  - **Courses:** `/courses` index with per-user progress bars, a "Mark as complete" control on
+    every lesson, and a `Courses` nav item — built on the existing `ReadingProgress` model (no
+    schema change; first completed lesson = implicit enrollment).
+  - **Downloads:** `scripts/content/upload-pdfs.mjs` uploads the 23 PDFs to MinIO/S3 and writes
+    `apps/web/lib/pdf-assets.generated.json`; lessons of the matching course show sign-in-gated
+    download buttons (records `Download` + `AuditLog`; `pnpm content:upload-pdfs`).
+- **Content → Postgres importer** (PR #27): `scripts/content/import-to-db.mjs` maps the registry
+  into the DB the site reads from — collection→Doc(course), `module-NN`→Chapter, `.md`→Page.
+  `pnpm content:import -- --all` → 13 courses / 239 chapters / 1,144 pages, live under `/docs`.
+- **Content ingestion pipeline** (PR #26): treats `Tutorials Database/` (1,144 md + 23 PDFs,
+  ~780k words) as a read-only source; `scripts/content/{ingest,ai-discoverability}.mjs` generate
+  `content/` (registry, categories, tags, courses, search-index, knowledge-graph, seo-manifest)
+  - `content/ai/` (llms.txt, llms-full.txt, mcp.json, sitemap). Strategy/audit docs:
+    `content-audit.md`, `docs/{content-strategy,pdf-strategy,admin-content-workflow}.md`
+    (chosen architecture: Option D hybrid, DB-canonical).
+
+### Fixes & DX (2026-06-22)
+
+- **Local run fixes:** `dotenv -e ../../.env` wrappers so Prisma (`db:migrate`/`db:seed`) and
+  `next dev` (web/admin) load the monorepo-root `.env`; added the initial Prisma migration.
+- **Guides routes:** added `/guides` list + `/guides/[slug]` detail (the nav linked to a 404).
+- **Auth:** enabled `allowDangerousEmailAccountLinking` on Google + GitHub (verified-email
+  providers) to resolve `OAuthAccountNotLinked`; `AUTH_URL` unset so each app infers its own host.
+- **a11y:** fixed a theme-toggle hydration mismatch (gated `aria-label` behind `mounted`).
+
 - Docs refresh: marked all roadmap phases complete; added `docs/19-implementation-status.md`
   (phase → code map) and new skills (`prisma`, `auth`, `stripe`, `i18n`, `tailwind`); updated
   `CLAUDE.md` / `tech-stack.md` / `folder-structure.md` for `packages/jobs`, i18n, and infra.
