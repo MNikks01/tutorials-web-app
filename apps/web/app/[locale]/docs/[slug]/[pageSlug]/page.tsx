@@ -54,9 +54,9 @@ export default async function DocPage({ params }: { params: Params }) {
     <>
       <ReadingProgress />
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-8 lg:grid-cols-[16rem_minmax(0,1fr)_14rem]">
-        {/* Sidebar */}
-        <aside className="hidden lg:block">
-          <div className="sticky top-20">
+        {/* Left sidebar — navigation, divided + independently scrollable */}
+        <aside className="border-border hidden lg:block lg:border-r lg:pr-5">
+          <div className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto pb-8">
             <DocSidebar
               docTitle={data.doc.title}
               docSlug={slug}
@@ -67,7 +67,7 @@ export default async function DocPage({ params }: { params: Params }) {
         </aside>
 
         {/* Content */}
-        <article className="min-w-0">
+        <article className="min-w-0 lg:px-2">
           <Breadcrumbs
             items={[
               { label: 'Docs', href: '/docs' },
@@ -76,8 +76,8 @@ export default async function DocPage({ params }: { params: Params }) {
               { label: page.title },
             ]}
           />
-          <h1 className="mt-4 text-3xl font-bold tracking-tight">{page.title}</h1>
-          <p className="text-muted mt-1 text-sm">{page.readingTime} min read</p>
+          <h1 className="text-fg mt-4 text-4xl font-bold tracking-tight">{page.title}</h1>
+          <p className="text-fg-subtle mt-2 text-sm">{page.readingTime} min read</p>
 
           <div className="mt-4">
             <DownloadControls
@@ -134,9 +134,9 @@ export default async function DocPage({ params }: { params: Params }) {
           </nav>
         </article>
 
-        {/* TOC */}
+        {/* Right sidebar — context (TOC), visually distinct from the left rail */}
         <aside className="hidden lg:block">
-          <div className="sticky top-20">
+          <div className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto pb-8">
             <DocToc items={toc} />
           </div>
         </aside>

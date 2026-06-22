@@ -1,6 +1,5 @@
 import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
-import { cn } from '@docshub/ui'
 import { site } from '@/lib/site'
 import { NewsletterForm } from '@/components/newsletter-form'
 
@@ -23,11 +22,14 @@ function Section({
   cta?: { label: string; href: string }
 }) {
   return (
-    <section className="mx-auto max-w-6xl px-4 py-12">
-      <div className="mb-6 flex items-center justify-between">
-        <h2 className="text-xl font-semibold">{title}</h2>
+    <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <div className="mb-6 flex items-end justify-between gap-4">
+        <h2 className="text-fg text-2xl font-bold tracking-tight">{title}</h2>
         {cta ? (
-          <Link href={cta.href} className="text-accent text-sm hover:underline">
+          <Link
+            href={cta.href}
+            className="text-accent hover:text-accent-hover shrink-0 text-sm font-medium"
+          >
             {cta.label} →
           </Link>
         ) : null}
@@ -37,35 +39,49 @@ function Section({
   )
 }
 
+const cardBase =
+  'border-border bg-surface-2 hover:border-border-strong block rounded-xl border shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md'
+
 export default async function HomePage() {
   const t = await getTranslations('newsletter')
   return (
     <>
       {/* 1. Hero */}
-      <section className="mx-auto max-w-6xl px-4 py-24 text-center">
-        <h1 className="mx-auto max-w-3xl text-balance text-4xl font-bold tracking-tight sm:text-5xl">
-          {site.tagline}
-        </h1>
-        <p className="text-muted mx-auto mt-4 max-w-xl text-pretty">{site.description}</p>
-        <div className="mt-8 flex justify-center gap-3">
-          <Link
-            href="/docs"
-            className={cn(
-              'inline-flex h-10 items-center justify-center rounded-md px-4 text-sm font-medium',
-              'bg-accent text-accent-fg hover:opacity-90',
-            )}
-          >
-            Browse Docs
-          </Link>
-          <Link
-            href="/tools"
-            className={cn(
-              'inline-flex h-10 items-center justify-center rounded-md px-4 text-sm font-medium',
-              'border-border bg-surface text-fg hover:bg-border/40 border',
-            )}
-          >
-            Explore AI Tools
-          </Link>
+      <section className="border-border relative overflow-hidden border-b">
+        {/* tasteful brand backdrop — subtle, not flashy */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-10 opacity-70"
+          style={{
+            background:
+              'radial-gradient(60% 80% at 50% -10%, var(--accent-subtle), transparent 70%)',
+          }}
+        />
+        <div className="mx-auto max-w-4xl px-4 py-28 text-center sm:px-6">
+          <span className="border-border bg-surface text-fg-muted mb-6 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium">
+            <span className="bg-accent h-1.5 w-1.5 rounded-full" aria-hidden />
+            Documentation, courses & AI tools
+          </span>
+          <h1 className="text-fg mx-auto max-w-3xl text-balance text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
+            {site.tagline}
+          </h1>
+          <p className="text-fg-muted mx-auto mt-5 max-w-xl text-pretty text-lg leading-relaxed">
+            {site.description}
+          </p>
+          <div className="mt-9 flex flex-wrap justify-center gap-3">
+            <Link
+              href="/docs"
+              className="bg-accent text-accent-fg hover:bg-accent-hover inline-flex h-11 items-center justify-center rounded-lg px-5 text-sm font-semibold shadow-sm transition-colors"
+            >
+              Browse Docs
+            </Link>
+            <Link
+              href="/courses"
+              className="border-border-strong text-fg hover:bg-surface inline-flex h-11 items-center justify-center rounded-lg border px-5 text-sm font-semibold transition-colors"
+            >
+              Explore Courses
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -76,7 +92,7 @@ export default async function HomePage() {
             <li key={doc}>
               <Link
                 href="/docs"
-                className="border-border bg-surface hover:border-accent block rounded-md border p-4 text-center text-sm"
+                className={`${cardBase} text-fg p-4 text-center text-sm font-medium`}
               >
                 {doc}
               </Link>
@@ -90,11 +106,8 @@ export default async function HomePage() {
         <ul className="grid gap-3 sm:grid-cols-2">
           {popularGuides.map((guide) => (
             <li key={guide}>
-              <Link
-                href="/guides"
-                className="border-border hover:border-accent block rounded-md border p-4 text-sm"
-              >
-                ▸ {guide}
+              <Link href="/guides" className={`${cardBase} text-fg-muted p-4 text-sm`}>
+                <span className="text-accent mr-1">▸</span> {guide}
               </Link>
             </li>
           ))}
@@ -108,7 +121,7 @@ export default async function HomePage() {
             <li key={cat}>
               <Link
                 href="/tools"
-                className="border-border hover:border-accent rounded-full border px-3 py-1 text-sm"
+                className="border-border bg-surface-2 text-fg-muted hover:border-accent hover:text-fg rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors"
               >
                 {cat}
               </Link>
@@ -122,12 +135,11 @@ export default async function HomePage() {
         <ul className="grid gap-4 md:grid-cols-3">
           {recentPosts.map((post) => (
             <li key={post.title}>
-              <Link
-                href="/blog"
-                className="border-border hover:border-accent block h-full rounded-md border p-5"
-              >
-                <span className="text-muted text-xs">{post.tag}</span>
-                <p className="mt-2 font-medium">{post.title}</p>
+              <Link href="/blog" className={`${cardBase} h-full p-5`}>
+                <span className="text-accent text-xs font-medium uppercase tracking-wide">
+                  {post.tag}
+                </span>
+                <p className="text-fg mt-2 font-semibold">{post.title}</p>
               </Link>
             </li>
           ))}
@@ -142,7 +154,7 @@ export default async function HomePage() {
               <Link
                 key={cat}
                 href="/docs"
-                className="border-border bg-surface hover:border-accent rounded-md border p-4 text-sm"
+                className={`${cardBase} text-fg p-4 text-sm font-medium`}
               >
                 {cat}
               </Link>
@@ -154,13 +166,15 @@ export default async function HomePage() {
       {/* 7. Pricing */}
       <Section title="Pricing" cta={{ label: 'Compare plans', href: '/pricing' }}>
         <div className="grid gap-4 md:grid-cols-2">
-          <div className="border-border rounded-lg border p-6">
-            <p className="font-semibold">Free</p>
-            <p className="text-muted mt-1 text-sm">Read online · download single pages</p>
+          <div className="border-border bg-surface-2 rounded-xl border p-6 shadow-sm">
+            <p className="text-fg font-semibold">Free</p>
+            <p className="text-fg-muted mt-1 text-sm">Read online · download single pages</p>
           </div>
-          <div className="border-accent rounded-lg border p-6">
-            <p className="font-semibold">Pro</p>
-            <p className="text-muted mt-1 text-sm">
+          <div className="border-accent bg-accent-subtle rounded-xl border p-6 shadow-sm">
+            <p className="text-fg font-semibold">
+              Pro <span className="text-accent">★</span>
+            </p>
+            <p className="text-fg-muted mt-1 text-sm">
               Full downloads · offline docs · premium content · no ads
             </p>
           </div>
