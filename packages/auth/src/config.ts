@@ -12,11 +12,14 @@ const providers: NextAuthConfig['providers'] = []
 const enabled: string[] = []
 
 if (process.env.AUTH_GITHUB_ID) {
-  providers.push(GitHub)
+  // Link by verified email: GitHub verifies email ownership, so a user who first
+  // signed in with another provider can also sign in with GitHub on the same email.
+  providers.push(GitHub({ allowDangerousEmailAccountLinking: true }))
   enabled.push('github')
 }
 if (process.env.AUTH_GOOGLE_ID) {
-  providers.push(Google)
+  // Google verifies email ownership, so linking by email is safe here too.
+  providers.push(Google({ allowDangerousEmailAccountLinking: true }))
   enabled.push('google')
 }
 if (process.env.RESEND_API_KEY) {
