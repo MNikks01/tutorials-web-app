@@ -7,6 +7,7 @@ const columns = [
   {
     title: 'Resources',
     links: [
+      { label: 'Downloads', href: '/downloads' },
       { label: 'llms.txt', href: '/llms.txt' },
       { label: 'RSS', href: '/rss.xml' },
       { label: 'Sitemap', href: '/sitemap.xml' },
