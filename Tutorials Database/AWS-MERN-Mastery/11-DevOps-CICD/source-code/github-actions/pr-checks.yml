@@ -1,0 +1,59 @@
+# .github/workflows/pr-checks.yml
+# Runs on every PR — fast feedback before code merges
+
+name: PR Checks
+
+on:
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  lint-and-test:
+    name: Lint, Test & Build Check
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [18, 20]  # Test on multiple Node.js versions
+
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test -- --coverage
+        env:
+          MONGODB_URI: mongodb://localhost:27017/testdb
+          JWT_SECRET: test-secret-key-minimum-32-chars-long
+          NODE_ENV: test
+
+      - name: Upload coverage report
+        uses: codecov/codecov-action@v4
+        if: matrix.node-version == 20  # Upload once
+
+      - name: Check Docker build succeeds
+        run: docker build --no-cache -t test-build .
+
+  dependency-review:
+    name: Dependency Review
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: high

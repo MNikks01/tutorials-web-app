@@ -1,0 +1,174 @@
+# .github/workflows/deploy.yml
+# Full CI/CD pipeline: Test → Build → Push ECR → Deploy ECS
+# Uses OIDC — no AWS access keys stored in GitHub
+
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  AWS_REGION: us-east-1
+  ECR_REPOSITORY: mern-api
+  ECS_CLUSTER: taskflow-cluster
+  ECS_SERVICE: taskflow-api
+  CONTAINER_NAME: taskflow-api
+
+jobs:
+  # ============================================================
+  # Job 1: Run Tests
+  # ============================================================
+  test:
+    name: Test & Lint
+    runs-on: ubuntu-latest
+
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run linter
+        run: npm run lint
+
+      - name: Run tests
+        run: npm test
+        env:
+          MONGODB_URI: mongodb://localhost:27017/testdb
+          JWT_SECRET: test-secret-key-minimum-32-chars-long
+          NODE_ENV: test
+
+      - name: Security audit
+        run: npm audit --audit-level=high
+        continue-on-error: true  # Don't fail pipeline on moderate vulns
+
+  # ============================================================
+  # Job 2: Build & Push Docker Image (only on main branch push)
+  # ============================================================
+  build:
+    name: Build & Push to ECR
+    runs-on: ubuntu-latest
+    needs: test  # Only run if tests pass
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+
+    outputs:
+      image: ${{ steps.build-image.outputs.image }}
+
+    permissions:
+      id-token: write  # Required for OIDC
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/github-actions-role
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build, scan, and push image
+        id: build-image
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          # Build with platform targeting (for ARM64 Fargate, use linux/arm64)
+          docker buildx build \
+            --platform linux/amd64 \
+            --tag $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG \
+            --tag $ECR_REGISTRY/$ECR_REPOSITORY:latest \
+            --push \
+            .
+
+          echo "image=$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" >> $GITHUB_OUTPUT
+
+      - name: Scan image for vulnerabilities
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: ${{ steps.login-ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ github.sha }}
+          format: 'table'
+          exit-code: '0'  # Set to '1' to fail pipeline on CRITICAL vulns
+          severity: 'CRITICAL,HIGH'
+
+  # ============================================================
+  # Job 3: Deploy to ECS
+  # ============================================================
+  deploy:
+    name: Deploy to ECS
+    runs-on: ubuntu-latest
+    needs: build
+    environment: production  # Requires manual approval if configured in repo settings
+
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - name: Configure AWS credentials via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/github-actions-role
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Download current task definition
+        run: |
+          aws ecs describe-task-definition \
+            --task-definition ${{ env.ECS_SERVICE }} \
+            --query taskDefinition \
+            > task-definition.json
+
+      - name: Update image in task definition
+        id: task-def
+        uses: aws-actions/amazon-ecs-render-task-definition@v1
+        with:
+          task-definition: task-definition.json
+          container-name: ${{ env.CONTAINER_NAME }}
+          image: ${{ needs.build.outputs.image }}
+
+      - name: Deploy updated task definition to ECS
+        uses: aws-actions/amazon-ecs-deploy-task-definition@v1
+        with:
+          task-definition: ${{ steps.task-def.outputs.task-definition }}
+          service: ${{ env.ECS_SERVICE }}
+          cluster: ${{ env.ECS_CLUSTER }}
+          wait-for-service-stability: true  # Wait for health checks to pass
+
+      - name: Notify on success
+        if: success()
+        run: |
+          echo "Deployment succeeded!"
+          echo "Image: ${{ needs.build.outputs.image }}"
+          echo "Deployed at: $(date -u)"
+          # Add Slack/Teams notification here
+
+      - name: Notify on failure
+        if: failure()
+        run: |
+          echo "Deployment FAILED!"
+          # ECS circuit breaker will auto-rollback
+          # Add Slack/Teams alert here

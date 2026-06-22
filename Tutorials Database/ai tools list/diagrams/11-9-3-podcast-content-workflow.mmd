@@ -1,0 +1,6 @@
+graph LR
+    A[Record raw audio] --> B[Descript: transcribe + edit text]
+    B --> C[Remove fillers + Studio Sound]
+    C --> D[ElevenLabs: fix lines via clone / dub languages]
+    D --> E[Suno/Udio: intro music]
+    E --> F[Export + n8n auto-publish + show notes via LLM]

@@ -1,0 +1,10 @@
+graph TD
+    IN[User goal / trigger] --> PLAN[LLM reasons / plans]
+    PLAN --> ACT{Choose action}
+    ACT -->|Tool call| TOOL[Execute tool<br/>API / DB / code / search]
+    TOOL --> OBS[Observe result]
+    OBS --> MEM[(Update memory<br/>short + long term)]
+    MEM --> PLAN
+    ACT -->|Done| OUT[Final answer / action]
+    PLAN -.->|Multi-agent| SUB[Delegate to sub-agents]
+    SUB --> PLAN
