@@ -1,3 +1,5 @@
+'use client'
+
 import { cn } from '@docshub/ui'
 import { Link } from '@/i18n/navigation'
 import type { SidebarGroup } from '@/lib/docs-nav'

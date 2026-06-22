@@ -9,6 +9,7 @@ import { isPageComplete } from '@/lib/queries/courses'
 import { buildSidebar, flattenPages, adjacentPages } from '@/lib/docs-nav'
 import { DocSidebar } from '@/components/doc-sidebar'
 import { DocToc } from '@/components/doc-toc'
+import { DocsMobileNav } from '@/components/docs-mobile-nav'
 import { Breadcrumbs } from '@/components/breadcrumbs'
 import { MarkdownContent } from '@/components/markdown'
 import { ReadingProgress } from '@/components/reading-progress'
@@ -53,9 +54,16 @@ export default async function DocPage({ params }: { params: Params }) {
   return (
     <>
       <ReadingProgress />
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-8 lg:grid-cols-[16rem_minmax(0,1fr)_14rem]">
-        {/* Left sidebar — navigation, divided + independently scrollable */}
-        <aside className="border-border hidden lg:block lg:border-r lg:pr-5">
+      <DocsMobileNav
+        docTitle={data.doc.title}
+        docSlug={slug}
+        groups={groups}
+        activeSlug={pageSlug}
+        toc={toc}
+      />
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-8 md:grid-cols-[15rem_minmax(0,1fr)] md:gap-10 lg:grid-cols-[16rem_minmax(0,1fr)_14rem]">
+        {/* Left sidebar — navigation, divided + independently scrollable (tablet two-pane: md+) */}
+        <aside className="border-border hidden md:block md:border-r md:pr-5">
           <div className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto pb-8">
             <DocSidebar
               docTitle={data.doc.title}
