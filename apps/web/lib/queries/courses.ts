@@ -87,3 +87,16 @@ export async function isPageComplete(pageId: string, userId: string | null): Pro
   const ids = await completedPageIds(userId)
   return ids.has(pageId)
 }
+
+/** Completed page ids for a user, optionally scoped to one course (empty for anonymous). */
+export async function getCompletedPageIds(
+  userId: string | null,
+  docId?: string,
+): Promise<Set<string>> {
+  if (!userId) return new Set()
+  const rows = await prisma.readingProgress.findMany({
+    where: { userId, percent: { gte: 100 }, ...(docId ? { page: { docId } } : {}) },
+    select: { pageId: true },
+  })
+  return new Set(rows.map((r) => r.pageId))
+}
