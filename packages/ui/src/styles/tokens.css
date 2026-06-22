@@ -1,34 +1,126 @@
-/* Design tokens — see docs/12-design-system.md. Consumed via the Tailwind preset. */
+/*
+ * DocsHub design tokens — see docs/12-design-system.md.
+ * Brand palette: #1A1A1D · #3B1C32 · #6A1E55 · #A64D79 (plum → mauve).
+ * Reading comfort first: text contrasts are tuned for WCAG AA (≥4.5:1 body, ≥3:1 large/UI).
+ * Dark is the default theme (`defaultTheme="dark"`); both themes share one design language.
+ * Consumed via the Tailwind preset — never hardcode raw hex in components.
+ */
 
-:root {
-  --bg: #ffffff;
-  --surface: #f6f8fa;
-  --fg: #1f2328;
-  --muted: #656d76;
-  --border: #d0d7de;
-  --accent: #0969da;
-  --accent-fg: #ffffff;
-  --success: #1a7f37;
-  --warning: #9a6700;
-  --danger: #cf222e;
-  --code-bg: #f6f8fa;
+/* ── Dark theme (default) ──────────────────────────────── */
+:root,
+.dark {
+  color-scheme: dark;
 
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  /* Surfaces */
+  --bg: #1a1a1d; /* page */
+  --bg-subtle: #161518; /* zebra / wells */
+  --surface: #221620; /* panels, sidebars (plum lift) */
+  --surface-2: #2c1d28; /* cards, code header */
+  --surface-3: #382433; /* hover wells, active rows */
+
+  /* Text */
+  --fg: #ece6ec; /* primary text — ~13:1 on bg */
+  --fg-muted: #b8a9b4; /* secondary — ~7:1 */
+  --muted: #b8a9b4; /* alias (legacy usage) */
+  --fg-subtle: #8f7f8b; /* tertiary / placeholders */
+
+  /* Lines */
+  --border: #3a2a37;
+  --border-strong: #503c4c;
+
+  /* Brand / interactive */
+  --primary: #c77da1; /* primary action fill (dark fg) */
+  --primary-fg: #1a1a1d;
+  --accent: #c77da1; /* interactive text + fills — ~5.3:1 as text */
+  --accent-fg: #1a1a1d; /* text on accent fills */
+  --accent-hover: #d896b6;
+  --accent-active: #b06a8c;
+  --accent-subtle: #2e1c28; /* tinted accent background */
+  --secondary: #6a1e55; /* deep brand (decorative, borders) */
+  --ring: #c77da1; /* focus ring */
+  --selection: rgba(166, 77, 121, 0.34);
+
+  /* Status (text-legible on dark) */
+  --success: #5bbf86;
+  --success-subtle: #16241d;
+  --warning: #e0a85a;
+  --warning-subtle: #2a2113;
+  --danger: #f0716e;
+  --error: #f0716e; /* alias */
+  --danger-subtle: #2a1717;
+  --info: #7fb0e6;
+  --info-subtle: #15202e;
+
+  /* Code */
+  --code-bg: #1d1420; /* distinct from page so code stands out */
+  --code-header: #281a24;
+  --code-border: #3a2a37;
+  --code-inline-bg: #2c1d28;
+  --code-inline-fg: #e6c4d8;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 6px 22px -6px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 18px 44px -10px rgba(0, 0, 0, 0.62);
+
+  /* Type */
+  --font-sans: var(--font-inter), 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    var(--font-mono-jetbrains), 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
 }
 
-.dark {
-  --bg: #0d1117;
-  --surface: #161b22;
-  --fg: #e6edf3;
-  --muted: #8b949e;
-  --border: #30363d;
-  --accent: #4493f8;
-  --accent-fg: #0d1117;
-  --success: #3fb950;
-  --warning: #d29922;
-  --danger: #f85149;
-  --code-bg: #161b22;
+/* ── Light theme ───────────────────────────────────────── */
+.light {
+  color-scheme: light;
+
+  --bg: #fbf9fb;
+  --bg-subtle: #f3edf1;
+  --surface: #f4eef2;
+  --surface-2: #ece2e9;
+  --surface-3: #e3d5df;
+
+  --fg: #241a21; /* ~14:1 on bg */
+  --fg-muted: #695863; /* ~5.4:1 */
+  --muted: #695863;
+  --fg-subtle: #8a7a84;
+
+  --border: #e6dae2;
+  --border-strong: #d3c3cd;
+
+  --primary: #8a2a6e;
+  --primary-fg: #ffffff;
+  --accent: #8a2a6e; /* ~8:1 as text on bg */
+  --accent-fg: #ffffff;
+  --accent-hover: #76225d;
+  --accent-active: #6a1e55;
+  --accent-subtle: #f6e8f1;
+  --secondary: #6a1e55;
+  --ring: #8a2a6e;
+  --selection: rgba(138, 42, 110, 0.18);
+
+  --success: #18794a;
+  --success-subtle: #e7f3ec;
+  --warning: #8a5a12;
+  --warning-subtle: #f6eddc;
+  --danger: #b4271f;
+  --error: #b4271f;
+  --danger-subtle: #f7e7e6;
+  --info: #1f5298;
+  --info-subtle: #e6eefa;
+
+  --code-bg: #f6f0f4;
+  --code-header: #efe6ec;
+  --code-border: #e6dae2;
+  --code-inline-bg: #f1e6ee;
+  --code-inline-fg: #8a2a6e;
+
+  --shadow-sm: 0 1px 2px rgba(36, 20, 33, 0.06);
+  --shadow-md: 0 8px 24px -6px rgba(36, 20, 33, 0.12);
+  --shadow-lg: 0 20px 48px -12px rgba(36, 20, 33, 0.16);
+}
+
+::selection {
+  background: var(--selection);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -37,5 +129,6 @@
   *::after {
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }
