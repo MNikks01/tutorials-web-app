@@ -93,6 +93,58 @@ export async function deleteFromIndex(id: string): Promise<void> {
   }
 }
 
+export interface FacetValue {
+  value: string
+  count: number
+}
+export interface FacetedResult {
+  hits: SearchHit[]
+  facets: { type: FacetValue[]; category: FacetValue[] }
+}
+
+/**
+ * Faceted query: returns hits plus type/category facet counts, with optional filters. Empty
+ * (no facets) when Typesense is unconfigured — callers fall back to Postgres for hits.
+ */
+export async function searchIndexFaceted(
+  query: string,
+  filters: { type?: string; category?: string } = {},
+): Promise<FacetedResult> {
+  const c = getClient()
+  const empty: FacetedResult = { hits: [], facets: { type: [], category: [] } }
+  if (!c || !query.trim()) return empty
+
+  const filterClauses: string[] = []
+  if (filters.type) filterClauses.push(`type:=${filters.type}`)
+  if (filters.category) filterClauses.push(`category:=\`${filters.category}\``)
+
+  const res = await c
+    .collections<SearchDocument>(COLLECTION)
+    .documents()
+    .search({
+      q: query,
+      query_by: 'title,body',
+      facet_by: 'type,category',
+      max_facet_values: 50,
+      per_page: 20,
+      ...(filterClauses.length ? { filter_by: filterClauses.join(' && ') } : {}),
+    })
+
+  const facetOf = (name: string): FacetValue[] =>
+    (res.facet_counts ?? [])
+      .find((f) => f.field_name === name)
+      ?.counts.map((x) => ({ value: x.value, count: x.count })) ?? []
+
+  return {
+    hits: (res.hits ?? []).map((h) => ({
+      type: h.document.type,
+      title: h.document.title,
+      url: h.document.url,
+    })),
+    facets: { type: facetOf('type'), category: facetOf('category') },
+  }
+}
+
 /** Query the index. Returns [] when unconfigured (caller falls back to Postgres). */
 export async function searchIndex(query: string, type?: SearchDocType): Promise<SearchHit[]> {
   const c = getClient()
