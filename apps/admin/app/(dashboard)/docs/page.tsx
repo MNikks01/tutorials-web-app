@@ -1,6 +1,7 @@
+import Link from 'next/link'
 import { prisma } from '@docshub/database'
 import { allowedTransitions } from '@docshub/shared'
-import { createDoc, setDocStatus } from '@/lib/actions'
+import { createDoc, setDocStatus, createCategory, reindexSearch } from '@/lib/actions'
 
 export const dynamic = 'force-dynamic'
 
@@ -12,7 +13,35 @@ export default async function DocsAdmin() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold">Docs</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-semibold">Docs</h1>
+        <form action={reindexSearch}>
+          <button
+            type="submit"
+            className="border-border hover:border-accent rounded-md border px-3 py-1.5 text-sm"
+          >
+            Reindex search
+          </button>
+        </form>
+      </div>
+
+      <form
+        action={createCategory}
+        className="border-border mt-6 flex flex-wrap items-end gap-3 rounded-lg border p-4"
+      >
+        <input
+          name="name"
+          required
+          placeholder="New category name"
+          className="border-border bg-bg rounded-md border px-3 py-2 text-sm"
+        />
+        <button
+          type="submit"
+          className="border-border hover:border-accent rounded-md border px-4 py-2 text-sm"
+        >
+          Add category
+        </button>
+      </form>
 
       <form
         action={createDoc}
@@ -64,7 +93,13 @@ export default async function DocsAdmin() {
               <td className="py-2 font-medium">{doc.title}</td>
               <td className="text-muted">{doc.category.name}</td>
               <td>{doc.status}</td>
-              <td className="flex flex-wrap gap-1 py-2">
+              <td className="flex flex-wrap items-center gap-1 py-2">
+                <Link
+                  href={`/docs/${doc.id}`}
+                  className="border-border hover:border-accent rounded border px-2 py-1 text-xs"
+                >
+                  Edit
+                </Link>
                 {allowedTransitions(doc.status).map((target) => (
                   <form key={target} action={setDocStatus.bind(null, doc.id, target)}>
                     <button

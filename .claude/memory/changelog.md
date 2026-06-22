@@ -5,6 +5,17 @@ Semantic Versioning once releases begin.
 
 ## [Unreleased]
 
+### Content UX + admin CRUD (2026-06-22)
+
+- **`/downloads` page:** lists all 23 course PDFs grouped by collection (incl. the 2 PDF-only
+  collections with no course page) with sign-in-gated download buttons; "Downloads" footer link.
+- **Course overview landing:** `/docs/[slug]` now renders a course overview (progress bar,
+  Start/Continue to the first incomplete lesson, full module→lesson outline with completion
+  ticks, PDF downloads) instead of redirecting to the first page.
+- **Admin content CRUD:** on top of the existing create/status scaffolding — edit/soft-delete
+  docs, page-level CRUD (edit mdx, status transitions, delete, add) on `(dashboard)/docs/[id]`,
+  category creation, and a "Reindex search" button. All EDITOR-gated, audited, search-synced.
+
 ### Content platform (2026-06-22)
 
 - **Course progress, search indexing, PDF downloads** (PR #28):
