@@ -5,6 +5,16 @@ Semantic Versioning once releases begin.
 
 ## [Unreleased]
 
+### Difficulty facet & deploy migrations (2026-06-22)
+
+- **Difficulty facet:** `Page.difficulty` (migration `page_difficulty`) populated by the importer
+  from the registry; indexed into Typesense (collection bumped to `content_v2`); `/search` gains a
+  Difficulty facet (beginner/intermediate/advanced) beside Type and Category. Re-run
+  `pnpm content:import -- --all` + `pnpm content:search-index` to backfill.
+- **Deploy migrations:** the Deploy workflow now has a `migrate` job (`prisma migrate deploy`,
+  `DATABASE_URL` from the GitHub Environment) between build and Helm deploy (`needs: [build,
+migrate]`) — deploys previously never applied DB migrations.
+
 ### Learning, search & content depth (2026-06-22)
 
 - **Enrollment + certificates:** new `Enrollment` and `Certificate` models (migration
