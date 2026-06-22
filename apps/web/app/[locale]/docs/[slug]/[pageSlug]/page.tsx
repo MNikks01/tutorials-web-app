@@ -4,7 +4,8 @@ import { notFound } from 'next/navigation'
 import { extractToc } from '@docshub/content'
 import { canReadPremium, canDownloadBundle } from '@docshub/shared'
 import { getDocBySlug, getPage } from '@/lib/queries/docs'
-import { getCurrentPlan } from '@/lib/current-user'
+import { getCurrentPlan, getCurrentUser } from '@/lib/current-user'
+import { isPageComplete } from '@/lib/queries/courses'
 import { buildSidebar, flattenPages, adjacentPages } from '@/lib/docs-nav'
 import { DocSidebar } from '@/components/doc-sidebar'
 import { DocToc } from '@/components/doc-toc'
@@ -13,6 +14,8 @@ import { MarkdownContent } from '@/components/markdown'
 import { ReadingProgress } from '@/components/reading-progress'
 import { Paywall } from '@/components/paywall'
 import { DownloadControls } from '@/components/download-controls'
+import { MarkComplete } from '@/components/mark-complete'
+import { PdfDownloads } from '@/components/pdf-downloads'
 
 export const dynamic = 'force-dynamic'
 
@@ -31,12 +34,15 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 export default async function DocPage({ params }: { params: Params }) {
   const { slug, pageSlug } = await params
-  const [data, page, plan] = await Promise.all([
+  const [data, page, plan, user] = await Promise.all([
     getDocBySlug(slug),
     getPage(slug, pageSlug),
     getCurrentPlan(),
+    getCurrentUser(),
   ])
   if (!data || !page) notFound()
+
+  const completed = await isPageComplete(page.id, user?.id ?? null)
 
   const groups = buildSidebar(data.chapters, data.pages)
   const ordered = flattenPages(data.chapters, data.pages)
@@ -86,6 +92,17 @@ export default async function DocPage({ params }: { params: Params }) {
           <div className="mt-8 max-w-prose">
             {locked ? <Paywall /> : <MarkdownContent source={page.mdx} />}
           </div>
+
+          {/* Completion */}
+          {!locked ? (
+            <div className="border-border mt-12 flex items-center gap-3 border-t pt-6">
+              <MarkComplete pageId={page.id} initialComplete={completed} />
+              <span className="text-muted text-sm">Track your progress across this course.</span>
+            </div>
+          ) : null}
+
+          {/* Course PDF downloads (only renders when this course has any) */}
+          <PdfDownloads docSlug={slug} />
 
           {/* Prev / next */}
           <nav
