@@ -1,0 +1,194 @@
+# DocsHub
+
+> A documentation & knowledge platform: structured technical courses, setup guides, an AI-tools directory, and a blog. 1006 documents across 13 courses.
+
+This file helps LLMs discover DocsHub content. Each link is a readable documentation page.
+
+## System Design & LLD
+
+- [LLD Interview Preparation Repository](https://docshub.local/docs/system-design-lld-interview-prep)
+- [Dependency Graph — Recommended Learning Order](https://docshub.local/docs/system-design-lld-interview-prep/dependency-graph)
+- [Study Plan — 30 / 60 / 90 Day Tracks](https://docshub.local/docs/system-design-lld-interview-prep/study-plan)
+- [Parking Lot](https://docshub.local/docs/system-design-lld-interview-prep/01-parking-lot)
+- [Parking Lot — API Design](https://docshub.local/docs/system-design-lld-interview-prep/01-parking-lot/api-design)
+- [Parking Lot — Capacity Estimation](https://docshub.local/docs/system-design-lld-interview-prep/01-parking-lot/capacity-estimation)
+- [Parking Lot — Class Diagram](https://docshub.local/docs/system-design-lld-interview-prep/01-parking-lot/class-diagram)
+- [Parking Lot — Database Design](https://docshub.local/docs/system-design-lld-interview-prep/01-parking-lot/database-design)
+- [Parking Lot — Implementation Notes](https://docshub.local/docs/system-design-lld-interview-prep/01-parking-lot/implementation-notes)
+- [Parking Lot — Sequence Diagrams](https://docshub.local/docs/system-design-lld-interview-prep/01-parking-lot/sequence-diagram)
+- [Elevator System](https://docshub.local/docs/system-design-lld-interview-prep/02-elevator-system)
+- [Elevator System — API Design](https://docshub.local/docs/system-design-lld-interview-prep/02-elevator-system/api-design)
+- …and 341 more in System Design & LLD
+
+## AWS + MERN
+
+- [AWS-MERN-Mastery](https://docshub.local/docs/aws-mern-mastery)
+- [AWS-MERN-Mastery: Complete Learning Path](https://docshub.local/docs/aws-mern-mastery/00-course-roadmap/learning-path)
+- [Prerequisites: What You Need Before Starting](https://docshub.local/docs/aws-mern-mastery/00-course-roadmap/prerequisites)
+- [Study Plan: AWS-MERN-Mastery](https://docshub.local/docs/aws-mern-mastery/00-course-roadmap/study-plan)
+- [Module 01: Architecture Diagrams](https://docshub.local/docs/aws-mern-mastery/01-aws-foundations/architecture-diagrams)
+- [Module 01: AWS CLI Examples](https://docshub.local/docs/aws-mern-mastery/01-aws-foundations/aws-cli-examples)
+- [Module 01: Common Mistakes — AWS Foundations](https://docshub.local/docs/aws-mern-mastery/01-aws-foundations/common-mistakes)
+- [Module 01: Cost Optimization — AWS Foundations](https://docshub.local/docs/aws-mern-mastery/01-aws-foundations/cost-optimization)
+- [Module 01: Exercises](https://docshub.local/docs/aws-mern-mastery/01-aws-foundations/exercises)
+- [Module 01: Interview Questions](https://docshub.local/docs/aws-mern-mastery/01-aws-foundations/interview-questions)
+- [Module 01: AWS Foundations — Node.js Examples](https://docshub.local/docs/aws-mern-mastery/01-aws-foundations/nodejs-examples)
+- [Module 01: Practical Guide — AWS Console Steps](https://docshub.local/docs/aws-mern-mastery/01-aws-foundations/practical-guide)
+- …and 212 more in AWS + MERN
+
+## Automation Engineering
+
+- [Automation Engineering — From Zero to Production](https://docshub.local/docs/automation-engineering)
+- [APIs And Webhooks](https://docshub.local/docs/automation-engineering/01-fundamentals/apis-and-webhooks)
+- [Authentication in Automation](https://docshub.local/docs/automation-engineering/01-fundamentals/authentication)
+- [Automation Architecture](https://docshub.local/docs/automation-engineering/01-fundamentals/automation-architecture)
+- [Automation Vs AI](https://docshub.local/docs/automation-engineering/01-fundamentals/automation-vs-ai)
+- [Automation Vs Programming](https://docshub.local/docs/automation-engineering/01-fundamentals/automation-vs-programming)
+- [Business Automation](https://docshub.local/docs/automation-engineering/01-fundamentals/business-automation)
+- [Data Transformation](https://docshub.local/docs/automation-engineering/01-fundamentals/data-transformation)
+- [Event-Driven Systems](https://docshub.local/docs/automation-engineering/01-fundamentals/event-driven-systems)
+- [History Of Automation](https://docshub.local/docs/automation-engineering/01-fundamentals/history-of-automation)
+- [What Is Automation?](https://docshub.local/docs/automation-engineering/01-fundamentals/what-is-automation)
+- [Workflow Automation](https://docshub.local/docs/automation-engineering/01-fundamentals/workflow-automation)
+- …and 103 more in Automation Engineering
+
+## Docker
+
+- [Docker Mastery for MERN/DevOps Engineers](https://docshub.local/docs/docker-course)
+- [Cheatsheets](https://docshub.local/docs/docker-course/cheatsheets)
+- [Docker CLI Commands Cheatsheet](https://docshub.local/docs/docker-course/cheatsheets/01-docker-cli-commands)
+- [Dockerfile Reference Cheatsheet](https://docshub.local/docs/docker-course/cheatsheets/02-dockerfile-reference)
+- [Docker Networking Cheatsheet](https://docshub.local/docs/docker-course/cheatsheets/03-networking)
+- [Volumes and Storage Cheatsheet](https://docshub.local/docs/docker-course/cheatsheets/04-volumes-and-storage)
+- [Docker Compose Reference Cheatsheet](https://docshub.local/docs/docker-course/cheatsheets/05-compose-reference)
+- [Security Checklist Cheatsheet](https://docshub.local/docs/docker-course/cheatsheets/06-security-checklist)
+- [Debugging Flowchart Cheatsheet](https://docshub.local/docs/docker-course/cheatsheets/07-debugging-flowchart)
+- [Images and Registries Cheatsheet](https://docshub.local/docs/docker-course/cheatsheets/08-images-and-registries)
+- [CI/CD Snippets Cheatsheet (GitHub Actions)](https://docshub.local/docs/docker-course/cheatsheets/09-cicd-snippets)
+- [AWS ECS / ECR / Secrets Manager Commands Cheatsheet](https://docshub.local/docs/docker-course/cheatsheets/10-aws-ecs-commands)
+- …and 103 more in Docker
+
+## Claude Mastery
+
+- [Claude Mastery — The Complete Practical Learning Resource](https://docshub.local/docs/claude-mastery)
+- [Advanced Guide to Claude Code](https://docshub.local/docs/claude-mastery/advanced-guide)
+- [Agents Masterclass](https://docshub.local/docs/claude-mastery/agents-masterclass)
+- [Artifacts Masterclass](https://docshub.local/docs/claude-mastery/artifacts-masterclass)
+- [Claude Mastery Repository — Audit Report](https://docshub.local/docs/claude-mastery/audit-report)
+- [Beginner's Guide to Claude Code](https://docshub.local/docs/claude-mastery/beginner-guide)
+- [Caching Masterclass](https://docshub.local/docs/claude-mastery/caching-masterclass)
+- [CLAUDE.md — Claude Mastery Repo](https://docshub.local/docs/claude-mastery/claude)
+- [The Claude Mastery Manual](https://docshub.local/docs/claude-mastery/claude-mastery)
+- [CLAUDE.md Masterclass: Writing Effective Project Instructions for Claude Code](https://docshub.local/docs/claude-mastery/claude-md-masterclass)
+- [Commands Masterclass](https://docshub.local/docs/claude-mastery/commands-masterclass)
+- [Connectors Masterclass](https://docshub.local/docs/claude-mastery/connectors-masterclass)
+- …and 91 more in Claude Mastery
+
+## Database Engineering
+
+- [Database Engineering Course](https://docshub.local/docs/database-engineering-course)
+- [Architecture Case Studies](https://docshub.local/docs/database-engineering-course/architecture-case-studies)
+- [SQL Cheatsheet](https://docshub.local/docs/database-engineering-course/cheatsheets/01-sql-cheatsheet)
+- [PostgreSQL Cheatsheet](https://docshub.local/docs/database-engineering-course/cheatsheets/02-postgresql-cheatsheet)
+- [MongoDB Cheatsheet](https://docshub.local/docs/database-engineering-course/cheatsheets/03-mongodb-cheatsheet)
+- [Redis Cheatsheet](https://docshub.local/docs/database-engineering-course/cheatsheets/04-redis-cheatsheet)
+- [Elasticsearch Cheatsheet](https://docshub.local/docs/database-engineering-course/cheatsheets/05-elasticsearch-cheatsheet)
+- [Docker Database Cheatsheet](https://docshub.local/docs/database-engineering-course/cheatsheets/06-docker-database-cheatsheet)
+- [Database Design Patterns Cheatsheet](https://docshub.local/docs/database-engineering-course/cheatsheets/07-database-design-patterns-cheatsheet)
+- [Distributed Systems Cheatsheet](https://docshub.local/docs/database-engineering-course/cheatsheets/08-distributed-systems-cheatsheet)
+- [Performance Tuning Cheatsheet](https://docshub.local/docs/database-engineering-course/cheatsheets/09-performance-tuning-cheatsheet)
+- [Database Engineering Interview Preparation](https://docshub.local/docs/database-engineering-course/interview-preparation)
+- …and 62 more in Database Engineering
+
+## Linux
+
+- [Linux for DevOps & Cloud Engineers — A Complete Course for MERN Developers](https://docshub.local/docs/linux-course)
+- [Cheatsheets](https://docshub.local/docs/linux-course/cheatsheets)
+- [Cheatsheet: Bash Scripting](https://docshub.local/docs/linux-course/cheatsheets/bash-scripting)
+- [Cheatsheet: Docker on Linux](https://docshub.local/docs/linux-course/cheatsheets/docker-linux)
+- [Cheatsheet: Kubernetes on Linux](https://docshub.local/docs/linux-course/cheatsheets/kubernetes-linux)
+- [Cheatsheet: Linux Commands](https://docshub.local/docs/linux-course/cheatsheets/linux-commands)
+- [Cheatsheet: Networking & Firewall](https://docshub.local/docs/linux-course/cheatsheets/networking)
+- [Cheatsheet: Permissions, Ownership & Security](https://docshub.local/docs/linux-course/cheatsheets/permissions)
+- [Cheatsheet: Process & Service Management](https://docshub.local/docs/linux-course/cheatsheets/process-management)
+- [Cheatsheet: SSH & Remote Access](https://docshub.local/docs/linux-course/cheatsheets/ssh)
+- [Interview Preparation](https://docshub.local/docs/linux-course/interview-preparation)
+- [Interview Questions: AWS + Linux](https://docshub.local/docs/linux-course/interview-preparation/aws-linux)
+- …and 37 more in Linux
+
+## Backend Engineering
+
+- [Backend Engineering Mastery](https://docshub.local/docs/backend-engineering-mastery)
+- [Architecture Patterns — Cross-Cutting Comparison](https://docshub.local/docs/backend-engineering-mastery/architecture-patterns)
+- [Backend Engineering Mastery — Independent Technical Audit](https://docshub.local/docs/backend-engineering-mastery/audit-report)
+- [Backend Engineering in 2026 — Research Report](https://docshub.local/docs/backend-engineering-mastery/backend-engineering-2026-research-report)
+- [Backend Terminology Dictionary](https://docshub.local/docs/backend-engineering-mastery/backend-terminology-dictionary)
+- [Case Studies — Index](https://docshub.local/docs/backend-engineering-mastery/case-studies)
+- [Design Patterns — Cross-Cutting Catalogue](https://docshub.local/docs/backend-engineering-mastery/design-patterns)
+- [Engineering Review Board — Zero-Trust Audit (17 Audits)](https://docshub.local/docs/backend-engineering-mastery/engineering-board-review)
+- [Interview Preparation — Senior Backend Engineer](https://docshub.local/docs/backend-engineering-mastery/interview-preparation)
+- [Production Checklist](https://docshub.local/docs/backend-engineering-mastery/production-checklist)
+- [Remediation Summary — Backend Engineering Mastery](https://docshub.local/docs/backend-engineering-mastery/remediation-summary)
+- [Resources](https://docshub.local/docs/backend-engineering-mastery/resources)
+- …and 29 more in Backend Engineering
+
+## Building AI Agents
+
+- [How To Build AI Agents That Actually Work](https://docshub.local/docs/how-to-build-ai-agents-ai-agents-course)
+- [AI Agent Patterns](https://docshub.local/docs/how-to-build-ai-agents-ai-agents-course/ai-agent-patterns)
+- [AI Business Opportunities 2026](https://docshub.local/docs/how-to-build-ai-agents-ai-agents-course/business-opportunities)
+- [Case Studies](https://docshub.local/docs/how-to-build-ai-agents-ai-agents-course/case-studies)
+- [Interview Questions](https://docshub.local/docs/how-to-build-ai-agents-ai-agents-course/interview-questions)
+- [AI Agent Learning Paths 2026](https://docshub.local/docs/how-to-build-ai-agents-ai-agents-course/learning-path)
+- [AI Agent Portfolio Projects 2026](https://docshub.local/docs/how-to-build-ai-agents-ai-agents-course/portfolio-projects)
+- [Production Checklist](https://docshub.local/docs/how-to-build-ai-agents-ai-agents-course/production-checklist)
+- [Projects](https://docshub.local/docs/how-to-build-ai-agents-ai-agents-course/projects)
+- [AI Agents Research Report 2026](https://docshub.local/docs/how-to-build-ai-agents-ai-agents-course/research-report)
+- [Resources](https://docshub.local/docs/how-to-build-ai-agents-ai-agents-course/resources)
+- [Learning Roadmap](https://docshub.local/docs/how-to-build-ai-agents-ai-agents-course/roadmap)
+- …and 18 more in Building AI Agents
+
+## Frontier LLM Curriculum
+
+- [Building Frontier AI: A Complete University-Level Curriculum](https://docshub.local/docs/llms-and-models-frontier-llm-curriculum)
+- [Part 1 — The Big Picture: What Is a Frontier Model?](https://docshub.local/docs/llms-and-models-frontier-llm-curriculum/part-01-big-picture)
+- [Part 2 — Foundations: Mathematics, Python, and the ML Ecosystem](https://docshub.local/docs/llms-and-models-frontier-llm-curriculum/part-02-foundations)
+- [Part 3 — Machine Learning Fundamentals](https://docshub.local/docs/llms-and-models-frontier-llm-curriculum/part-03-machine-learning)
+- [Part 4 — Deep Learning: From Perceptrons to LSTMs (and Why Transformers Won)](https://docshub.local/docs/llms-and-models-frontier-llm-curriculum/part-04-deep-learning)
+- [Part 5 — Transformers in Extreme Detail](https://docshub.local/docs/llms-and-models-frontier-llm-curriculum/part-05-transformers)
+- [Part 6 — Build GPT From Scratch](https://docshub.local/docs/llms-and-models-frontier-llm-curriculum/part-06-build-gpt)
+- [Part 7 — Tokenization](https://docshub.local/docs/llms-and-models-frontier-llm-curriculum/part-07-tokenization)
+- [Part 8 — The Training Pipeline: Data and Infrastructure](https://docshub.local/docs/llms-and-models-frontier-llm-curriculum/part-08-training-pipeline)
+- [Part 9 — Scaling Laws](https://docshub.local/docs/llms-and-models-frontier-llm-curriculum/part-09-scaling-laws)
+- [Part 10 — Alignment: SFT, RLHF, RLAIF](https://docshub.local/docs/llms-and-models-frontier-llm-curriculum/part-10-alignment)
+- [Part 11 — Reasoning Models](https://docshub.local/docs/llms-and-models-frontier-llm-curriculum/part-11-reasoning)
+- …and 9 more in Frontier LLM Curriculum
+
+## OpenClaw / Hermes
+
+- [OpenClaw & Hermes Agent — A Production Masterclass](https://docshub.local/docs/openclaw-hermes-masterclass/00-index)
+- [Part 1 — OpenClaw Fundamentals](https://docshub.local/docs/openclaw-hermes-masterclass/01-openclaw-fundamentals)
+- [Part 2 — OpenClaw Deep Dive: Skills, Memory, Integrations](https://docshub.local/docs/openclaw-hermes-masterclass/02-openclaw-deep-dive)
+- [Part 3 — OpenClaw Setup](https://docshub.local/docs/openclaw-hermes-masterclass/03-openclaw-setup)
+- [Part 4 — Building Real OpenClaw Projects](https://docshub.local/docs/openclaw-hermes-masterclass/04-openclaw-projects)
+- [Part 5 — Hermes Agent Fundamentals](https://docshub.local/docs/openclaw-hermes-masterclass/05-hermes-fundamentals)
+- [Part 6 — Hermes Architecture](https://docshub.local/docs/openclaw-hermes-masterclass/06-hermes-architecture)
+- [Part 7 — Hermes Setup Guide](https://docshub.local/docs/openclaw-hermes-masterclass/07-hermes-setup)
+- [Part 8 — Hermes Advanced Concepts](https://docshub.local/docs/openclaw-hermes-masterclass/08-hermes-advanced)
+- [Part 9 — OpenClaw vs Hermes: Category-by-Category](https://docshub.local/docs/openclaw-hermes-masterclass/09-openclaw-vs-hermes)
+- [Part 10 — Production Deployment](https://docshub.local/docs/openclaw-hermes-masterclass/10-production-deployment)
+- [Part 11 — Source Code Walkthrough (for Contributors)](https://docshub.local/docs/openclaw-hermes-masterclass/11-source-walkthrough)
+- …and 1 more in OpenClaw / Hermes
+
+## AI Tools List
+
+- [🧭 AI Tools Cheat-Sheet (1-Page)](https://docshub.local/docs/ai-tools-list/ai-tools-cheatsheet)
+- [🎯 AI Tools Decision Matrix](https://docshub.local/docs/ai-tools-list/ai-tools-decision-matrix)
+- [The AI Tools Encyclopedia](https://docshub.local/docs/ai-tools-list/ai-tools-encyclopedia)
+- [📊 AI Tools Encyclopedia — Rendered Diagrams](https://docshub.local/docs/ai-tools-list/diagrams)
+
+## Coding Checklists
+
+- [Backend Engineering Master Checklist](https://docshub.local/docs/coding-checklist/backend-engineering-checkist)
+- [Frontend Engineering Master Checklist](https://docshub.local/docs/coding-checklist/frontend-engineering-checkist)
+

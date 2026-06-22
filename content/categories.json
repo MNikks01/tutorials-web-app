@@ -1,0 +1,231 @@
+{
+  "count": 13,
+  "categories": [
+    {
+      "slug": "aws-mern",
+      "name": "AWS + MERN",
+      "sourceFolder": "AWS-MERN-Mastery",
+      "order": 1,
+      "documentCount": 224,
+      "pdfCount": 0,
+      "types": {
+        "reference": 18,
+        "documentation": 133,
+        "tutorial": 47,
+        "guide": 26
+      },
+      "difficulty": {
+        "beginner": 179,
+        "advanced": 45
+      }
+    },
+    {
+      "slug": "backend-engineering",
+      "name": "Backend Engineering",
+      "sourceFolder": "Backend-Engineering-Mastery",
+      "order": 2,
+      "documentCount": 41,
+      "pdfCount": 0,
+      "types": {
+        "documentation": 37,
+        "reference": 2,
+        "tutorial": 1,
+        "guide": 1
+      },
+      "difficulty": {
+        "beginner": 20,
+        "intermediate": 8,
+        "advanced": 13
+      }
+    },
+    {
+      "slug": "building-ai-agents",
+      "name": "Building AI Agents",
+      "sourceFolder": "How-to-build-AI-Agents-AI-Agents-Course",
+      "order": 3,
+      "documentCount": 30,
+      "pdfCount": 0,
+      "types": {
+        "documentation": 25,
+        "reference": 2,
+        "tutorial": 3
+      },
+      "difficulty": {
+        "beginner": 17,
+        "intermediate": 7,
+        "advanced": 6
+      }
+    },
+    {
+      "slug": "frontier-llm-curriculum",
+      "name": "Frontier LLM Curriculum",
+      "sourceFolder": "LLMs-and-Models-frontier-llm-curriculum",
+      "order": 4,
+      "documentCount": 21,
+      "pdfCount": 21,
+      "types": {
+        "documentation": 20,
+        "reference": 1
+      },
+      "difficulty": {
+        "beginner": 7,
+        "intermediate": 7,
+        "advanced": 7
+      }
+    },
+    {
+      "slug": "openclaw-hermes",
+      "name": "OpenClaw / Hermes",
+      "sourceFolder": "OpenClaw-Hermes-Masterclass",
+      "order": 5,
+      "documentCount": 13,
+      "pdfCount": 0,
+      "types": {
+        "documentation": 11,
+        "tutorial": 1,
+        "reference": 1
+      },
+      "difficulty": {
+        "beginner": 11,
+        "advanced": 2
+      }
+    },
+    {
+      "slug": "system-design-lld",
+      "name": "System Design & LLD",
+      "sourceFolder": "System-Design-lld-interview-prep",
+      "order": 6,
+      "documentCount": 353,
+      "pdfCount": 0,
+      "types": {
+        "reference": 353
+      },
+      "difficulty": {
+        "beginner": 353
+      }
+    },
+    {
+      "slug": "ai-tools-list",
+      "name": "AI Tools List",
+      "sourceFolder": "ai tools list",
+      "order": 7,
+      "documentCount": 4,
+      "pdfCount": 0,
+      "types": {
+        "cheatsheet": 1,
+        "documentation": 3
+      },
+      "difficulty": {
+        "beginner": 4
+      }
+    },
+    {
+      "slug": "automation-engineering",
+      "name": "Automation Engineering",
+      "sourceFolder": "automation-engineering",
+      "order": 8,
+      "documentCount": 115,
+      "pdfCount": 0,
+      "types": {
+        "documentation": 100,
+        "tutorial": 15
+      },
+      "difficulty": {
+        "beginner": 94,
+        "advanced": 18,
+        "intermediate": 3
+      }
+    },
+    {
+      "slug": "claude-mastery",
+      "name": "Claude Mastery",
+      "sourceFolder": "claude mastery",
+      "order": 9,
+      "documentCount": 103,
+      "pdfCount": 0,
+      "types": {
+        "documentation": 79,
+        "guide": 4,
+        "tutorial": 18,
+        "reference": 1,
+        "cheatsheet": 1
+      },
+      "difficulty": {
+        "beginner": 80,
+        "advanced": 22,
+        "intermediate": 1
+      }
+    },
+    {
+      "slug": "coding-checklists",
+      "name": "Coding Checklists",
+      "sourceFolder": "coding checklist",
+      "order": 10,
+      "documentCount": 2,
+      "pdfCount": 0,
+      "types": {
+        "documentation": 2
+      },
+      "difficulty": {
+        "beginner": 2
+      }
+    },
+    {
+      "slug": "database-engineering",
+      "name": "Database Engineering",
+      "sourceFolder": "database-engineering-course",
+      "order": 11,
+      "documentCount": 74,
+      "pdfCount": 0,
+      "types": {
+        "documentation": 62,
+        "cheatsheet": 9,
+        "reference": 2,
+        "tutorial": 1
+      },
+      "difficulty": {
+        "beginner": 20,
+        "advanced": 48,
+        "intermediate": 6
+      }
+    },
+    {
+      "slug": "docker",
+      "name": "Docker",
+      "sourceFolder": "docker-course",
+      "order": 12,
+      "documentCount": 115,
+      "pdfCount": 0,
+      "types": {
+        "documentation": 21,
+        "cheatsheet": 12,
+        "reference": 11,
+        "tutorial": 71
+      },
+      "difficulty": {
+        "beginner": 63,
+        "intermediate": 21,
+        "advanced": 31
+      }
+    },
+    {
+      "slug": "linux",
+      "name": "Linux",
+      "sourceFolder": "linux-course",
+      "order": 13,
+      "documentCount": 49,
+      "pdfCount": 0,
+      "types": {
+        "documentation": 21,
+        "cheatsheet": 9,
+        "reference": 8,
+        "tutorial": 11
+      },
+      "difficulty": {
+        "beginner": 34,
+        "intermediate": 8,
+        "advanced": 7
+      }
+    }
+  ]
+}
