@@ -17,10 +17,11 @@ export function MarkdownContent({ source }: { source: string }) {
         rehypePlugins={[rehypeSlug, rehypeHighlight]}
         components={{
           pre: ({ children }) => <CodeBlock>{children}</CodeBlock>,
-          a: ({ href, children }) => (
-            <a href={href} className="text-accent underline-offset-2 hover:underline">
-              {children}
-            </a>
+          // Wrap tables so they scroll horizontally on small screens instead of overflowing.
+          table: ({ children }) => (
+            <div className="table-wrap">
+              <table>{children}</table>
+            </div>
           ),
         }}
       >
