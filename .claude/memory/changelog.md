@@ -5,6 +5,26 @@ Semantic Versioning once releases begin.
 
 ## [Unreleased]
 
+### UI/UX redesign — plum/mauve design system (2026-06-23)
+
+Complete visual overhaul of the reading experience around the brand palette
+(`#1A1A1D · #3B1C32 · #6A1E55 · #A64D79`), WCAG-AA tuned, dark default.
+
+- **Tokens** (`packages/ui/src/styles/tokens.css`) rebuilt: full semantic set per theme
+  (surface levels, fg/muted/subtle, border/strong, accent + hover/active/subtle, secondary,
+  status + tints, code-\*, ring, shadows, selection); mapped to utilities in the Tailwind preset
+  with a documentation type scale, shadows, radii, ring.
+- **Fonts:** Inter (sans/body) + JetBrains Mono (code) via `next/font` (web + admin).
+- **Reading typography** (`globals.css`): 17–18px body / 1.8 line-height / 72ch measure, H1–H4
+  scale, accent links, zebra tables with mobile scroll wrapper, bordered inline code, themed
+  scrollbars, offset focus rings, token-mapped syntax theme.
+- **Components:** premium code block (language label + copy chrome), 6 color-coded callouts,
+  redesigned buttons, lift-on-hover cards, refined header (brand mark + pill search), divided
+  3-pane reading layout (independent-scroll rails, accent-subtle active nav), redesigned landing
+  hero + sections.
+- Fix: missing `nav.courses` i18n key (en/es). Docs: `docs/12-design-system.md` rewritten.
+- Follow-ups: mobile drawer nav for the left rail; per-page fine-tuning; admin-panel polish.
+
 ## [0.2.0] — 2026-06-22
 
 **The content platform.** The `Tutorials Database/` dataset (1,144 markdown + 23 PDFs) is

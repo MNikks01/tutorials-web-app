@@ -1,65 +1,79 @@
 # 12 — Design System
 
-Calm, minimal, reading-first (GitHub Docs × MDN × Stripe Docs). Tokens implemented as CSS
-variables in `packages/ui/src/tokens`, consumed by Tailwind. All color pairs ≥ WCAG AA.
+Reading-first documentation design, redesigned around a **plum → mauve** brand palette
+(`#1A1A1D · #3B1C32 · #6A1E55 · #A64D79`). Dark is the default theme; both themes share one
+design language. Tokens are CSS variables in `packages/ui/src/styles/tokens.css`, surfaced to
+Tailwind via `packages/config/tailwind/preset.ts`. **Never hardcode hex in components — use the
+token utilities** (`bg-surface-2`, `text-fg-muted`, `border-code-border`, …).
 
-## 1. Color tokens (semantic)
+Reading comfort outranks brand saturation: every text/background pair is tuned for WCAG AA
+(≥ 4.5:1 body, ≥ 3:1 large/UI). The mauve accent (`#C77DA1` dark / `#8A2A6E` light) is the one
+value that works both as link text on the page **and** as a button fill, which keeps the system
+small.
 
-Defined per theme; reference by role, never raw hex.
+## 1. Color tokens (semantic, per theme)
 
-| Token         | Light     | Dark      | Use                    |
-| ------------- | --------- | --------- | ---------------------- |
-| `--bg`        | `#ffffff` | `#0d1117` | page background        |
-| `--surface`   | `#f6f8fa` | `#161b22` | cards, sidebar         |
-| `--fg`        | `#1f2328` | `#e6edf3` | body text              |
-| `--muted`     | `#656d76` | `#8b949e` | secondary text         |
-| `--border`    | `#d0d7de` | `#30363d` | dividers               |
-| `--accent`    | `#0969da` | `#4493f8` | links, primary actions |
-| `--accent-fg` | `#ffffff` | `#0d1117` | text on accent         |
-| `--success`   | `#1a7f37` | `#3fb950` | positive               |
-| `--warning`   | `#9a6700` | `#d29922` | callouts               |
-| `--danger`    | `#cf222e` | `#f85149` | errors                 |
-| `--code-bg`   | `#f6f8fa` | `#161b22` | code blocks            |
+| Role                       | Token                                                                             | Dark (default)                          | Light                                   |
+| -------------------------- | --------------------------------------------------------------------------------- | --------------------------------------- | --------------------------------------- |
+| Page                       | `--bg`                                                                            | `#1A1A1D`                               | `#FBF9FB`                               |
+| Zebra/well                 | `--bg-subtle`                                                                     | `#161518`                               | `#F3EDF1`                               |
+| Panel/sidebar              | `--surface`                                                                       | `#221620`                               | `#F4EEF2`                               |
+| Card/code header           | `--surface-2`                                                                     | `#2C1D28`                               | `#ECE2E9`                               |
+| Hover well                 | `--surface-3`                                                                     | `#382433`                               | `#E3D5DF`                               |
+| Primary text               | `--fg`                                                                            | `#ECE6EC`                               | `#241A21`                               |
+| Secondary                  | `--fg-muted` / `--muted`                                                          | `#B8A9B4`                               | `#695863`                               |
+| Tertiary                   | `--fg-subtle`                                                                     | `#8F7F8B`                               | `#8A7A84`                               |
+| Divider                    | `--border`                                                                        | `#3A2A37`                               | `#E6DAE2`                               |
+| Strong divider             | `--border-strong`                                                                 | `#503C4C`                               | `#D3C3CD`                               |
+| Accent / primary           | `--accent` / `--primary`                                                          | `#C77DA1`                               | `#8A2A6E`                               |
+| On accent                  | `--accent-fg`                                                                     | `#1A1A1D`                               | `#FFFFFF`                               |
+| Accent hover/active        | `--accent-hover` / `--accent-active`                                              | `#D896B6` / `#B06A8C`                   | `#76225D` / `#6A1E55`                   |
+| Accent tint                | `--accent-subtle`                                                                 | `#2E1C28`                               | `#F6E8F1`                               |
+| Deep brand                 | `--secondary`                                                                     | `#6A1E55`                               | `#6A1E55`                               |
+| Success/Warning/Error/Info | `--success` `--warning` `--danger` `--info`                                       | `#5BBF86` `#E0A85A` `#F0716E` `#7FB0E6` | `#18794A` `#8A5A12` `#B4271F` `#1F5298` |
+| Code                       | `--code-bg` `--code-header` `--code-border` `--code-inline-bg` `--code-inline-fg` | plum-dark set                           | plum-light set                          |
+| Focus ring                 | `--ring`                                                                          | `#C77DA1`                               | `#8A2A6E`                               |
 
-Contrast: body text ≥ 4.5:1, large/UI ≥ 3:1 — verified both themes. Never convey meaning by
-color alone. Theming via `next-themes` (class strategy); respects system preference.
+Elevation: `--shadow-sm|md|lg`. Selection: `--selection`. Each status color also has a
+`--*-subtle` tint for callout/badge backgrounds.
 
-## 2. Typography
+## 2. Theme system
 
-- **Body:** humanist sans (e.g. Inter) at 16–18px, line-height ~1.7, max width ~72ch.
-- **Headings:** same family, tighter line-height; weights 600/700.
-- **Code/mono:** JetBrains Mono / ui-monospace.
-- **Modular scale (1.25):** 12 · 14 · 16 · 18 · 20 · 25 · 31 · 39 · 49 px.
-- Self-hosted via `next/font` (no layout shift, privacy).
+next-themes with `attribute="class"`, `defaultTheme="dark"`, `themes=['light','dark']`. Dark
+tokens live on `:root, .dark`; light on `.light`. Admin renders dark (no toggle). `color-scheme`
+is set per theme so native controls match.
 
-## 3. Spacing
+## 3. Typography
 
-4px base scale: `0,1=4,2=8,3=12,4=16,5=20,6=24,8=32,10=40,12=48,16=64`. Generous whitespace;
-strong hierarchy; minimal chrome.
+- **Sans (UI + body):** Inter via `next/font` (`--font-inter`) — neutral, large x-height,
+  excellent at small sizes and long reads (the workhorse of modern docs).
+- **Mono (code):** JetBrains Mono (`--font-mono-jetbrains`) — generous spacing, clear `0`/`O`,
+  designed for code.
+- **Reading scale** (`.prose-docs`): body 17px (18px ≥ lg), line-height **1.8**, measure capped
+  at `max-w-prose` (72ch ≈ 70–80 chars). Headings H1 40–48px / H2 32–36px (hairline rule) / H3
+  24px / H4 20px, tight tracking, balanced wrapping. Named scale tokens (`text-h1…`, `text-body`)
+  live in the preset.
 
-## 4. Radius / elevation
+## 4. Components
 
-Radius: `sm 4 · md 6 · lg 8 · full`. Shadows subtle + restrained (focus on borders over heavy
-shadows). No heavy gradients.
+- **Code blocks** — bordered, rounded card with a **chrome header** (language label + copy
+  button) over a dedicated `--code-bg`; syntax theme mapped to tokens.
+- **Inline code** — tinted bg + border + accent text; never reads as body.
+- **Tables** — wrapped for horizontal scroll on mobile, zebra rows, surfaced header.
+- **Callouts** (`@docshub/ui`) — `note · info · tip · success · warning · danger`, color-coded
+  left border + tint + icon.
+- **Buttons** — `primary · secondary · outline · ghost · danger` × `sm/md/lg`.
+- **Cards** — `surface-2` + `shadow-sm`, hover lifts to `shadow-md` + `-translate-y-0.5`.
+- **Layout** — 3-pane docs: left nav rail (divider, independent scroll, active = accent-subtle),
+  centered measure-capped content, right context rail (TOC, `border-l`).
 
-## 5. Motion
+## 5. Accessibility
 
-Subtle only (≤150–200ms ease). Respect `prefers-reduced-motion`. No flashy/distracting
-animation — this is a reading product.
+WCAG AA contrast throughout; visible 2px focus ring (offset via box-shadow) on every focusable;
+`prefers-reduced-motion` honoured; semantic landmarks + `aria-current` for active nav.
 
-## 6. Components (in `packages/ui`)
+## 6. Responsive
 
-Buttons, inputs, Callout, Tabs, Steps, CodeBlock (+ copy), Accordion/Collapsible, Card, Badge,
-Breadcrumb, Sidebar nav, TOC, Pagination (prev/next), Dialog, Toast, Avatar, Skeleton. Built on
-shadcn/ui (Radix) — accessible by default. Each has default/hover/focus/disabled states + a
-visible focus ring.
-
-## 7. Accessibility
-
-WCAG 2.1 AA baseline (see `.claude/skills/accessibility.md`): keyboard-complete, semantic HTML,
-labeled controls, AA contrast both themes, 200% zoom reflow, reduced-motion safe, axe-clean.
-
-## 8. Layout primitives
-
-3-pane docs layout (sidebar · content ≤72ch · TOC), collapsing to a drawer on mobile.
-Container max-widths per page type; consistent vertical rhythm from the spacing scale.
+Mobile (≤ md): rails hidden, content full-width, code scrolls horizontally, tables scroll inside
+their wrapper, no page overflow. Tablet (md–lg): two-pane. Desktop (≥ lg): full three-pane.
+Drawer navigation for the left rail on mobile is the next iteration.

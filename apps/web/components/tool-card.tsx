@@ -16,18 +16,18 @@ export function ToolCard(tool: ToolCardProps) {
   return (
     <Link
       href={`/tools/${tool.slug}`}
-      className="border-border hover:border-accent block h-full rounded-lg border p-5"
+      className="border-border bg-surface-2 hover:border-border-strong block h-full rounded-xl border p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
     >
       <div className="flex items-center justify-between gap-2">
-        <p className="font-medium">{tool.name}</p>
-        <span className="bg-surface text-muted rounded-full px-2 py-0.5 text-xs">
+        <p className="text-fg font-semibold">{tool.name}</p>
+        <span className="border-border text-fg-muted rounded-full border px-2 py-0.5 text-xs">
           {pricingLabel(tool.pricingModel, tool.priceFrom)}
         </span>
       </div>
-      <p className="text-muted mt-1 text-xs">{titleCase(tool.category)}</p>
-      <p className="mt-2 line-clamp-2 text-sm">{tool.description}</p>
+      <p className="text-accent mt-1 text-xs font-medium">{titleCase(tool.category)}</p>
+      <p className="text-fg-muted mt-2 line-clamp-2 text-sm leading-relaxed">{tool.description}</p>
       {tool.latestModel ? (
-        <p className="text-muted mt-3 text-xs">Latest: {tool.latestModel}</p>
+        <p className="text-fg-subtle mt-3 text-xs">Latest: {tool.latestModel}</p>
       ) : null}
     </Link>
   )

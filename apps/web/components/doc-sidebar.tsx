@@ -12,16 +12,21 @@ interface DocSidebarProps {
 export function DocSidebar({ docTitle, docSlug, groups, activeSlug }: DocSidebarProps) {
   return (
     <nav aria-label={`${docTitle} navigation`} className="text-sm">
-      <p className="mb-3 font-semibold">{docTitle}</p>
-      <div className="space-y-5">
+      <Link
+        href={`/docs/${docSlug}`}
+        className="text-fg hover:text-accent mb-4 block text-[0.8rem] font-semibold uppercase tracking-wider"
+      >
+        {docTitle}
+      </Link>
+      <div className="space-y-6">
         {groups.map((group, i) => (
           <div key={group.chapter?.id ?? `loose-${i}`}>
             {group.chapter ? (
-              <p className="text-muted mb-1.5 text-xs font-medium uppercase tracking-wide">
+              <p className="text-fg-subtle mb-2 px-2 text-[0.7rem] font-semibold uppercase tracking-wider">
                 {group.chapter.title}
               </p>
             ) : null}
-            <ul className="border-border space-y-0.5 border-l">
+            <ul className="space-y-0.5">
               {group.pages.map((page) => {
                 const active = page.slug === activeSlug
                 return (
@@ -30,15 +35,17 @@ export function DocSidebar({ docTitle, docSlug, groups, activeSlug }: DocSidebar
                       href={`/docs/${docSlug}/${page.slug}`}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
-                        '-ml-px block border-l py-1 pl-3 transition-colors',
+                        'flex items-center justify-between rounded-md px-2 py-1.5 leading-snug transition-colors',
                         active
-                          ? 'border-accent text-fg font-medium'
-                          : 'text-muted hover:border-border hover:text-fg border-transparent',
+                          ? 'bg-accent-subtle text-accent font-semibold'
+                          : 'text-fg-muted hover:bg-surface hover:text-fg',
                       )}
                     >
-                      {page.title}
+                      <span>{page.title}</span>
                       {page.isPremium ? (
-                        <span className="text-warning ml-1 text-xs">Pro</span>
+                        <span className="text-warning text-[0.65rem] font-medium uppercase">
+                          Pro
+                        </span>
                       ) : null}
                     </Link>
                   </li>
