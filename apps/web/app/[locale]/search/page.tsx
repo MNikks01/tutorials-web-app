@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   robots: { index: false },
 }
 
-type SP = { q?: string; type?: string; category?: string }
+type SP = { q?: string; type?: string; category?: string; difficulty?: string }
 
 function buildHref(sp: SP, patch: Partial<SP>): string {
   const next = { ...sp, ...patch }
@@ -19,6 +19,7 @@ function buildHref(sp: SP, patch: Partial<SP>): string {
   if (next.q) params.set('q', next.q)
   if (next.type) params.set('type', next.type)
   if (next.category) params.set('category', next.category)
+  if (next.difficulty) params.set('difficulty', next.difficulty)
   return `/search?${params.toString()}`
 }
 
@@ -30,7 +31,7 @@ function Facet({
   sp,
 }: {
   title: string
-  paramKey: 'type' | 'category'
+  paramKey: 'type' | 'category' | 'difficulty'
   values: { value: string; count: number }[]
   active?: string
   sp: SP
@@ -68,6 +69,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const { hits, facets, enabled } = await searchContentFaceted(q, {
     type: sp.type,
     category: sp.category,
+    difficulty: sp.difficulty,
   })
 
   return (
@@ -94,6 +96,13 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
               <>
                 <Facet title="Type" paramKey="type" values={facets.type} active={sp.type} sp={sp} />
                 <Facet
+                  title="Difficulty"
+                  paramKey="difficulty"
+                  values={facets.difficulty}
+                  active={sp.difficulty}
+                  sp={sp}
+                />
+                <Facet
                   title="Category"
                   paramKey="category"
                   values={facets.category}
@@ -111,6 +120,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
             <p className="text-muted text-sm">
               {hits.length} result{hits.length === 1 ? '' : 's'} for “{q}”
               {sp.type ? ` · ${sp.type}` : ''}
+              {sp.difficulty ? ` · ${sp.difficulty}` : ''}
               {sp.category ? ` · ${sp.category}` : ''}
             </p>
             <ul className="mt-4 space-y-2">

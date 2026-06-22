@@ -22,6 +22,7 @@ export async function reindexDoc(docId: string, published: boolean): Promise<voi
       body: p.mdx,
       url: `/docs/${p.doc.slug}/${p.slug}`,
       category: p.doc.category?.name,
+      difficulty: p.difficulty ? p.difficulty.toLowerCase() : undefined,
     }))
     await indexDocuments(docs)
   } catch {
@@ -66,6 +67,7 @@ export async function reindexAll(): Promise<number> {
         body: p.mdx,
         url: `/docs/${p.doc.slug}/${p.slug}`,
         category: p.doc.category?.name,
+        difficulty: p.difficulty ? p.difficulty.toLowerCase() : undefined,
       })),
     )
     count += pages.length
