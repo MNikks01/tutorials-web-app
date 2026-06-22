@@ -2,11 +2,12 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Link } from '@/i18n/navigation'
 import { getDocBySlug } from '@/lib/queries/docs'
-import { getCourseProgress, getCompletedPageIds } from '@/lib/queries/courses'
+import { getCourseProgress, getCompletedPageIds, getCourseEnrollment } from '@/lib/queries/courses'
 import { getCurrentUser } from '@/lib/current-user'
 import { buildSidebar, flattenPages } from '@/lib/docs-nav'
 import { Breadcrumbs } from '@/components/breadcrumbs'
 import { PdfDownloads } from '@/components/pdf-downloads'
+import { EnrollButton } from '@/components/enroll-button'
 
 export const dynamic = 'force-dynamic'
 
@@ -43,9 +44,10 @@ export default async function DocOverviewPage({ params }: { params: Promise<{ sl
     )
   }
 
-  const [progress, completed] = await Promise.all([
+  const [progress, completed, enrollment] = await Promise.all([
     getCourseProgress(data.doc.id, user?.id ?? null),
     getCompletedPageIds(user?.id ?? null, data.doc.id),
+    getCourseEnrollment(data.doc.id, user?.id ?? null),
   ])
   const groups = buildSidebar(data.chapters, data.pages)
   const resume = ordered.find((p) => !completed.has(p.id)) ?? ordered[0]!
@@ -91,12 +93,23 @@ export default async function DocOverviewPage({ params }: { params: Promise<{ sl
         ) : (
           <p className="text-muted text-sm">Sign in to track your progress through this course.</p>
         )}
-        <Link
-          href={`/docs/${slug}/${resume.slug}`}
-          className="bg-accent text-accent-fg mt-4 inline-block rounded-md px-4 py-2 text-sm font-medium"
-        >
-          {started ? 'Continue learning' : 'Start course'} →
-        </Link>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <Link
+            href={`/docs/${slug}/${resume.slug}`}
+            className="bg-accent text-accent-fg inline-block rounded-md px-4 py-2 text-sm font-medium"
+          >
+            {started ? 'Continue learning' : 'Start course'} →
+          </Link>
+          {user ? <EnrollButton docId={data.doc.id} initialEnrolled={enrollment.enrolled} /> : null}
+          {enrollment.certificateSerial ? (
+            <Link
+              href={`/certificates/${enrollment.certificateSerial}`}
+              className="text-accent text-sm font-medium"
+            >
+              🎓 View certificate
+            </Link>
+          ) : null}
+        </div>
       </div>
 
       {/* Module → lesson outline */}

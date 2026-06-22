@@ -85,6 +85,8 @@ model User {
   bookmarks       Bookmark[]
   readingProgress ReadingProgress[]
   downloads       Download[]
+  enrollments     Enrollment[]
+  certificates    Certificate[]
   posts           Post[]
   comments        Comment[]
   reactions       Reaction[]
@@ -187,9 +189,11 @@ model Doc {
   deletedAt   DateTime?
 
   category Category  @relation(fields: [categoryId], references: [id])
-  chapters Chapter[]
-  pages    Page[]
-  tags     DocTag[]
+  chapters     Chapter[]
+  pages        Page[]
+  tags         DocTag[]
+  enrollments  Enrollment[]
+  certificates Certificate[]
 
   @@index([categoryId, status])
 }
@@ -429,4 +433,29 @@ model FeatureFlag {
   enabled   Boolean  @default(false)
   payload   Json?
   updatedAt DateTime @updatedAt
+}
+
+// ─── Learning: enrollment & certificates ────────────────
+model Enrollment {
+  id         String   @id @default(cuid())
+  userId     String
+  docId      String
+  enrolledAt DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  doc        Doc      @relation(fields: [docId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, docId])
+  @@index([userId])
+}
+
+model Certificate {
+  id       String   @id @default(cuid())
+  serial   String   @unique @default(cuid())
+  userId   String
+  docId    String
+  issuedAt DateTime @default(now())
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  doc      Doc      @relation(fields: [docId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, docId])
 }

@@ -62,9 +62,15 @@ export default async function CoursesPage() {
                   </div>
                 </div>
 
-                <p className="text-accent mt-3 text-sm font-medium">
-                  {c.completedLessons > 0 ? 'Continue →' : 'Start course →'}
-                </p>
+                <div className="mt-3 flex items-center gap-3">
+                  <p className="text-accent text-sm font-medium">
+                    {c.completedLessons > 0 ? 'Continue →' : 'Start course →'}
+                  </p>
+                  {c.enrolled ? <span className="text-muted text-xs">Enrolled</span> : null}
+                  {c.certificateSerial ? (
+                    <span className="text-accent text-xs">🎓 Certificate</span>
+                  ) : null}
+                </div>
               </Link>
             </li>
           ))}
