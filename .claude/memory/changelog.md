@@ -23,7 +23,11 @@ Complete visual overhaul of the reading experience around the brand palette
   3-pane reading layout (independent-scroll rails, accent-subtle active nav), redesigned landing
   hero + sections.
 - Fix: missing `nav.courses` i18n key (en/es). Docs: `docs/12-design-system.md` rewritten.
-- Follow-ups: mobile drawer nav for the left rail; per-page fine-tuning; admin-panel polish.
+- **Follow-ups shipped (2026-06-23):** mobile drawer nav for the docs reader (`DocsMobileNav` —
+  sticky Contents trigger → slide-in drawer with nav + TOC, closes on overlay/Escape/navigation);
+  intentional responsive reading layout (drawer < md, two-pane at md, three-pane at lg); premium
+  cards on the docs index + courses; and an admin-panel polish pass (branded sidebar, themed focus
+  rings/scrollbars/form defaults).
 
 ## [0.2.0] — 2026-06-22
 

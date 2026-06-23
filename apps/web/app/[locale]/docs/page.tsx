@@ -50,11 +50,13 @@ export default async function DocsIndexPage() {
                   <li key={doc.id}>
                     <Link
                       href={`/docs/${doc.slug}`}
-                      className="border-border hover:border-accent block h-full rounded-lg border p-4"
+                      className="border-border bg-surface-2 hover:border-border-strong block h-full rounded-xl border p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
                     >
-                      <p className="font-medium">{doc.title}</p>
+                      <p className="text-fg font-semibold">{doc.title}</p>
                       {doc.summary ? (
-                        <p className="text-muted mt-1 line-clamp-2 text-sm">{doc.summary}</p>
+                        <p className="text-fg-muted mt-1 line-clamp-2 text-sm leading-relaxed">
+                          {doc.summary}
+                        </p>
                       ) : null}
                     </Link>
                   </li>

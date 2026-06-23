@@ -1,3 +1,5 @@
+'use client'
+
 import type { TocEntry } from '@docshub/content'
 
 export function DocToc({ items }: { items: TocEntry[] }) {

@@ -35,9 +35,11 @@ export default async function CoursesPage() {
             <li key={c.id}>
               <Link
                 href={`/docs/${c.slug}`}
-                className="border-border hover:border-accent group block rounded-lg border p-5"
+                className="border-border bg-surface-2 hover:border-border-strong group block rounded-xl border p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
               >
-                <p className="text-muted text-xs uppercase tracking-wide">{c.categoryName}</p>
+                <p className="text-accent text-xs font-medium uppercase tracking-wide">
+                  {c.categoryName}
+                </p>
                 <h2 className="group-hover:text-accent mt-1 text-lg font-semibold">{c.title}</h2>
                 {c.summary ? (
                   <p className="text-muted mt-1 line-clamp-2 text-sm">{c.summary}</p>
