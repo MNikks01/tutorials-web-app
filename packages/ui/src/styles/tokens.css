@@ -11,12 +11,12 @@
 .dark {
   color-scheme: dark;
 
-  /* Surfaces */
-  --bg: #1a1a1d; /* page */
-  --bg-subtle: #161518; /* zebra / wells */
-  --surface: #221620; /* panels, sidebars (plum lift) */
-  --surface-2: #2c1d28; /* cards, code header */
-  --surface-3: #382433; /* hover wells, active rows */
+  /* Surfaces — near-black page (GitHub/Next-style) with faint plum-lifted panels */
+  --bg: #0b0b0d; /* page */
+  --bg-subtle: #100f13; /* zebra / wells */
+  --surface: #15111a; /* panels, sidebars (plum lift) */
+  --surface-2: #1c1622; /* cards, code header */
+  --surface-3: #271d2d; /* hover wells, active rows */
 
   /* Text */
   --fg: #ece6ec; /* primary text — ~13:1 on bg */
@@ -25,14 +25,14 @@
   --fg-subtle: #8f7f8b; /* tertiary / placeholders */
 
   /* Lines */
-  --border: #3a2a37;
-  --border-strong: #503c4c;
+  --border: #2a2330; /* subtle divider on the near-black page */
+  --border-strong: #443a49;
 
   /* Brand / interactive */
   --primary: #c77da1; /* primary action fill (dark fg) */
-  --primary-fg: #1a1a1d;
-  --accent: #c77da1; /* interactive text + fills — ~5.3:1 as text */
-  --accent-fg: #1a1a1d; /* text on accent fills */
+  --primary-fg: #0b0b0d;
+  --accent: #c77da1; /* interactive text + fills — ~6:1 as text on the darker bg */
+  --accent-fg: #0b0b0d; /* text on accent fills */
   --accent-hover: #d896b6;
   --accent-active: #b06a8c;
   --accent-subtle: #2e1c28; /* tinted accent background */
@@ -52,10 +52,10 @@
   --info-subtle: #15202e;
 
   /* Code */
-  --code-bg: #1d1420; /* distinct from page so code stands out */
-  --code-header: #281a24;
-  --code-border: #3a2a37;
-  --code-inline-bg: #2c1d28;
+  --code-bg: #14101a; /* distinct from page so code stands out */
+  --code-header: #1b1422;
+  --code-border: #2a2330;
+  --code-inline-bg: #1c1622;
   --code-inline-fg: #e6c4d8;
 
   /* Elevation */
