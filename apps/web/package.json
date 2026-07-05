@@ -30,7 +30,7 @@
     "next-themes": "^0.4.4",
     "pdf-lib": "^1.17.1",
     "posthog-js": "^1.165.0",
-    "posthog-node": "^4.2.1",
+    "posthog-node": "^5.39.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-markdown": "^9.0.1",
